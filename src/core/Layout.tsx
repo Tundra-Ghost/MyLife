@@ -11,16 +11,35 @@ import { TasksView } from "../modules/tasks/TasksView";
 import { CalendarView } from "../modules/calendar/CalendarView";
 import { RulesView } from "./RulesView";
 import { SettingsView } from "./SettingsView";
+import { ChoresView } from "../modules/chores/ChoresView";
+import { GymView } from "../modules/gym/GymView";
 
-const NAV: { id: Screen; label: string; key: string }[] = [
-  { id: "today", label: "Today", key: "1" },
-  { id: "calendar", label: "Calendar", key: "2" },
-  { id: "tasks", label: "Tasks", key: "3" },
-  { id: "rules", label: "Reminders", key: "4" },
+/** Sidebar, in groups. Alt+1 to Alt+9 open the first nine. */
+const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
+  {
+    group: "",
+    items: [
+      { id: "today", label: "Today" },
+      { id: "calendar", label: "Calendar" },
+      { id: "tasks", label: "Tasks" },
+      { id: "chores", label: "Chores" },
+      { id: "gym", label: "Gym" },
+      { id: "rules", label: "Reminders" },
+    ],
+  },
 ];
+const FLAT = NAV.flatMap((g) => g.items);
 
-// Modules that are planned but not built yet. Shown dimmed so the map is clear.
-const COMING = ["Chores", "Gym", "Money"];
+/** Which component draws each screen. */
+const SCREENS: Record<string, () => JSX.Element | null> = {
+  today: TodayView,
+  calendar: CalendarView,
+  tasks: TasksView,
+  chores: ChoresView,
+  gym: GymView,
+  rules: RulesView,
+  settings: SettingsView,
+};
 
 export function Layout() {
   const { screen, setScreen, setCaptureOpen, agendaOpen, toggleAgenda } = useUi();
@@ -32,10 +51,10 @@ export function Layout() {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.altKey) {
-        const hit = NAV.find((n) => n.key === e.key);
-        if (hit) {
+        const n = Number(e.key);
+        if (n >= 1 && n <= 9 && FLAT[n - 1]) {
           e.preventDefault();
-          setScreen(hit.id);
+          setScreen(FLAT[n - 1].id);
         }
       }
       if (e.ctrlKey && e.key.toLowerCase() === "n") {
@@ -57,25 +76,29 @@ export function Layout() {
     <div className="flex h-full">
       <nav className="flex w-48 shrink-0 flex-col gap-1 border-r border-slate-800 p-3">
         <div className="mb-4 px-3 text-lg font-semibold text-brand">MyLife</div>
-        {NAV.map((n) => (
-          <button
-            key={n.id}
-            onClick={() => setScreen(n.id)}
-            title={`Alt+${n.key}`}
-            className={`rounded-lg px-3 py-2 text-left text-sm ${
-              screen === n.id ? "bg-slate-800 text-slate-100" : "text-slate-400 hover:bg-slate-900"
-            }`}
-          >
-            {n.label}
-          </button>
-        ))}
-        <div className="mt-4 px-3 text-xs uppercase tracking-wide text-slate-600">Coming next</div>
-        {COMING.map((c) => (
-          <div key={c} className="px-3 py-1 text-sm text-slate-700">
-            {c}
-          </div>
-        ))}
-        <div className="mt-auto space-y-1">
+        <div className="min-h-0 flex-1 space-y-1 overflow-y-auto">
+          {NAV.map((g) => (
+            <div key={g.group} className="space-y-0.5">
+              {g.group && <div className="mt-3 px-3 pb-1 text-xs uppercase tracking-wide text-slate-600">{g.group}</div>}
+              {g.items.map((n) => {
+                const i = FLAT.indexOf(n);
+                return (
+                  <button
+                    key={n.id}
+                    onClick={() => setScreen(n.id)}
+                    title={i < 9 ? `Alt+${i + 1}` : undefined}
+                    className={`block w-full rounded-lg px-3 py-1.5 text-left text-sm ${
+                      screen === n.id ? "bg-slate-800 text-slate-100" : "text-slate-400 hover:bg-slate-900"
+                    }`}
+                  >
+                    {n.label}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <div className="space-y-1 pt-2">
           <button
             onClick={() => setCaptureOpen(true)}
             className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-300 hover:bg-slate-900"
@@ -100,17 +123,10 @@ export function Layout() {
       </nav>
 
       <main className="min-w-0 flex-1 overflow-y-auto p-8">
-        {screen === "today" ? (
-          <TodayView />
-        ) : screen === "calendar" ? (
-          <CalendarView />
-        ) : screen === "tasks" ? (
-          <TasksView />
-        ) : screen === "rules" ? (
-          <RulesView />
-        ) : (
-          <SettingsView />
-        )}
+        {(() => {
+          const View = SCREENS[screen] ?? TodayView;
+          return <View />;
+        })()}
       </main>
 
       {/* The calendar already shows the day, so the agenda panel steps aside there. */}

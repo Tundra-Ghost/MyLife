@@ -2,7 +2,8 @@
 // through TanStack Query instead.
 import { create } from "zustand";
 
-export type Screen = "today" | "calendar" | "tasks" | "rules" | "settings";
+/** Every screen in the app. Modules add theirs here and in nav.ts. */
+export type Screen = string;
 
 interface UiState {
   screen: Screen;
@@ -14,6 +15,12 @@ interface UiState {
   /** "Just one thing" mode on the Today view hides everything but the next step. */
   justOne: boolean;
   setJustOne: (on: boolean) => void;
+  /** Focus mode hides the whole app except the timer. */
+  focus: boolean;
+  setFocus: (on: boolean) => void;
+  /** Energy matching: show only tasks at or below this energy. */
+  energyFilter: "low" | "medium" | null;
+  setEnergyFilter: (e: "low" | "medium" | null) => void;
 }
 
 export const useUi = create<UiState>((set) => ({
@@ -25,4 +32,8 @@ export const useUi = create<UiState>((set) => ({
   toggleAgenda: () => set((s) => ({ agendaOpen: !s.agendaOpen })),
   justOne: false,
   setJustOne: (justOne) => set({ justOne }),
+  focus: false,
+  setFocus: (focus) => set({ focus }),
+  energyFilter: null,
+  setEnergyFilter: (energyFilter) => set({ energyFilter }),
 }));

@@ -102,3 +102,106 @@ export function useEscape(onClose: () => void) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 }
+
+/** Input style used across forms. */
+export const field = "w-full rounded-lg bg-slate-900 px-3 py-2 text-sm outline-none ring-1 ring-slate-700 focus:ring-brand";
+
+/** A labeled form field. */
+export function Field({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
+  return (
+    <label className={`block space-y-1 text-xs text-slate-400 ${className}`}>
+      <span>{label}</span>
+      {children}
+    </label>
+  );
+}
+
+/** Side panel that slides over the right of the screen. Esc or a click outside closes it. */
+export function Drawer({ onClose, children, wide = false }: { onClose: () => void; children: ReactNode; wide?: boolean }) {
+  useEscape(onClose);
+  return (
+    <div className="fixed inset-0 z-10 flex justify-end bg-black/50" onClick={onClose}>
+      <div
+        className={`h-full w-full ${wide ? "max-w-2xl" : "max-w-md"} space-y-4 overflow-y-auto bg-slate-950 p-6`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Centered dialog. */
+export function Modal({ onClose, children, title }: { onClose: () => void; children: ReactNode; title?: string }) {
+  useEscape(onClose);
+  return (
+    <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/60 p-6" onClick={onClose}>
+      <div className="max-h-full w-full max-w-lg space-y-4 overflow-y-auto rounded-xl bg-slate-950 p-6 ring-1 ring-slate-800" onClick={(e) => e.stopPropagation()}>
+        {title && <h2 className="text-lg font-semibold">{title}</h2>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Runs an async action, refreshes data after, and keeps the error text.
+ * Usage: const { run, error } = useAction(); run(() => api.x());
+ */
+export function useAction() {
+  const refresh = useRefresh();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function run<T>(f: () => Promise<T>): Promise<T | undefined> {
+    setError("");
+    setBusy(true);
+    try {
+      const r = await f();
+      refresh();
+      return r;
+    } catch (e) {
+      setError(typeof e === "string" ? e : e instanceof Error ? e.message : "Something went wrong.");
+      return undefined;
+    } finally {
+      setBusy(false);
+    }
+  }
+  return { run, error, setError, busy };
+}
+
+export function ErrorText({ error }: { error: string }) {
+  return error ? <p className="text-sm text-accent">{error}</p> : null;
+}
+
+/** A small stat tile. */
+export function Tile({ label, value, sub, onClick }: { label: string; value: ReactNode; sub?: ReactNode; onClick?: () => void }) {
+  const Tag = onClick ? "button" : "div";
+  return (
+    <Tag onClick={onClick} className={`rounded-xl bg-slate-900 p-4 text-left ${onClick ? "hover:bg-slate-800" : ""}`}>
+      <div className="text-xs uppercase tracking-wide text-slate-500">{label}</div>
+      <div className="mt-1 text-2xl font-semibold">{value}</div>
+      {sub && <div className="mt-1 text-xs text-slate-400">{sub}</div>}
+    </Tag>
+  );
+}
+
+/** Re-renders every `ms` so clocks and countdowns stay current. */
+export function useNow(ms = 1000) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), ms);
+    return () => clearInterval(t);
+  }, [ms]);
+  return now;
+}
+
+/** "4:05" from milliseconds. */
+export function clock(ms: number): string {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
+}
+
+export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
