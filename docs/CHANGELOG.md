@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 1, step 5: Google Calendar sync
+
+- Two-way sync with your main Google calendar, every 5 minutes. "Sync now" in Settings.
+- One-time setup in Settings: paste a Google "Desktop app" login key, then Connect.
+- Logins and keys live in Windows Credential Manager, never in MyLife's files.
+- If an event changed in both places, the MyLife copy wins.
+- Migration 0004: events remember when they last matched Google.
+
 ## Phase 1, step 4: Backups and daily flows
 
 - Daily encrypted backup to a folder you pick. Settings screen lists backups.

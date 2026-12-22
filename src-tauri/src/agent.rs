@@ -25,12 +25,42 @@ pub const CHANGED_EVENT: &str = "data-changed";
 /// Spec: check rules and reminders every 60 seconds.
 pub const TICK_SECONDS: u64 = 60;
 
-/// Starts the background loop. Runs for the life of the app.
+/// Outside services (Google, bank feeds, weather) sync this often.
+pub const SYNC_SECONDS: u64 = 300;
+
+/// Starts the background loops. They run for the life of the app.
+/// Rules and reminders run every minute. Network syncs run on their own
+/// thread, so a slow service never delays a reminder.
 pub fn start(app: AppHandle) {
+    let a = app.clone();
     std::thread::spawn(move || loop {
-        tick(&app);
+        tick(&a);
         std::thread::sleep(std::time::Duration::from_secs(TICK_SECONDS));
     });
+    std::thread::spawn(move || {
+        // Give the user a moment to unlock before the first sync.
+        std::thread::sleep(std::time::Duration::from_secs(20));
+        loop {
+            sync_all(&app);
+            std::thread::sleep(std::time::Duration::from_secs(SYNC_SECONDS));
+        }
+    });
+}
+
+/// One pass over every connected service. Errors are saved per service
+/// and shown in Settings, never logged with details.
+pub fn sync_all(app: &AppHandle) {
+    let state = app.state::<AppState>();
+    if !state.conn.lock().map(|c| c.is_some()).unwrap_or(false) {
+        return;
+    }
+    let mut changed = false;
+    if let Ok(r) = crate::integrations::gcal::sync(&state) {
+        changed |= r.pulled + r.pushed > 0;
+    }
+    if changed {
+        let _ = app.emit(CHANGED_EVENT, ());
+    }
 }
 
 /// One pass: run rules, then show due reminders. Does nothing while locked.
