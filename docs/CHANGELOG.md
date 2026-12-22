@@ -1,5 +1,21 @@
 # Changelog
 
+## Phase 2, module 3: Money
+
+- Money screen with tabs: Overview, Bills, Spending, Debt-free, Subscriptions, Goals and wish list, Rental.
+- Safe-to-spend on Today and in Money: checking minus bills before payday, savings, and a $100 buffer. "Tight. Hold spending." when it's below zero. "Show the math" lists every line.
+- Accounts by hand: checking, savings, cards, loans, mortgage. Update a balance in 10 seconds. Balance history is kept.
+- Bills on the calendar with a reminder 5 days out and one-tap "Mark paid". Autopay bills mark themselves paid.
+- Card and loan payments show up as bills with this month's plan amount.
+- Debt-free tracker: your debt-free month, avalanche vs snowball vs your own order, what-if slider, windfall planner (like the PFD), payment plan, promo rate watch (60 and 30 days), card use over 30%, setback alerts, and a paid-off progress bar.
+- Payoff math checked against a separate spreadsheet model (`scripts/payoff_check.py`, `docs/money/payoff-check.csv`).
+- CSV import from any bank with a preview and column picker. No duplicates on re-import.
+- Tags, auto-tag rules ("Always"), the 10-minute money check (untagged list), and monthly budgets.
+- Subscription hunter: finds repeat charges, flags price hikes, reminds before renewals.
+- Savings goals and the 72-hour wish list ("Still want it?").
+- Rental money kept apart, with a CSV export for taxes.
+- Net worth trend.
+
 ## Phase 2, module 2: Gym
 
 - Routine builder: 5 questions, then a beginner plan (for example, 3-day full body).

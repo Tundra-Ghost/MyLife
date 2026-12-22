@@ -67,6 +67,8 @@ export interface Today {
   shutdown_done: boolean;
   /** Counts from other modules, like "3 chores to do". */
   elsewhere: { screen: string; label: string }[];
+  /** Spec: safe-to-spend lives on Today. Null until money is set up. */
+  safe_to_spend: import("../modules/money/api").SafeToSpend | null;
 }
 
 export interface CalEvent {

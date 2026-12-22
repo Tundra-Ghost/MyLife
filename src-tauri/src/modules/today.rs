@@ -42,6 +42,8 @@ pub struct Today {
     pub shutdown_done: bool,
     /// Calm counts from other modules, like "3 chores to do". Each opens its screen.
     pub elsewhere: Vec<DueCount>,
+    /// Spec: the safe-to-spend number lives on Today. `None` until money is set up.
+    pub safe_to_spend: Option<super::money::safe::SafeToSpend>,
 }
 
 #[derive(Debug, Serialize)]
@@ -57,6 +59,19 @@ fn elsewhere(conn: &Connection, now: DateTime<Utc>) -> Result<Vec<DueCount>, DbE
     let chores = super::chores::due_count(conn, now)?;
     if chores > 0 {
         out.push(DueCount { screen: "chores".into(), label: format!("{chores} {} to do", if chores == 1 { "chore" } else { "chores" }) });
+    }
+    // Bills due in the next 5 days, overdue ones included.
+    let today = ids::local_today(now);
+    let bills = super::money::bills::due_before(conn, today, today + Duration::days(super::money::alerts::BILL_LEAD_DAYS + 1))?;
+    let bills: Vec<_> = bills.iter().filter(|b| !b.autopay).collect();
+    if !bills.is_empty() {
+        let overdue = bills.iter().filter(|b| b.due_on < super::money::ymd(today)).count();
+        let label = if overdue > 0 {
+            format!("{overdue} {} past due", if overdue == 1 { "bill" } else { "bills" })
+        } else {
+            format!("{} {} due soon", bills.len(), if bills.len() == 1 { "bill" } else { "bills" })
+        };
+        out.push(DueCount { screen: "money".into(), label });
     }
     if let Some(line) = super::gym::today_line(conn, now)? {
         out.push(DueCount { screen: "gym".into(), label: line });
@@ -125,6 +140,11 @@ pub fn build(conn: &Connection, now: DateTime<Utc>) -> Result<Today, DbError> {
         inbox_count: tasks::list(conn, TaskView::Inbox, now)?.len(),
         must_do_id,
         elsewhere: elsewhere(conn, now)?,
+        safe_to_spend: {
+            let s = super::money::safe::compute(conn)?;
+            // Only show it once there's at least a checking account.
+            (s.checking_cents != 0 || s.ready).then_some(s)
+        },
         brief_done: flags.brief_done,
         shutdown_done: flags.shutdown_done,
     })

@@ -4,3 +4,4 @@
 pub mod chores;
 pub mod google;
 pub mod gym;
+pub mod money;

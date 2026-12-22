@@ -10,6 +10,7 @@ import { RemindersList } from "./RemindersList";
 import { DailyBrief, EveningShutdown } from "./ReviewFlows";
 import { TaskDetail } from "../modules/tasks/TaskDetail";
 import { TaskRow } from "../modules/tasks/TaskRow";
+import { SafeCard } from "../modules/money/Overview";
 
 export function TodayView() {
   const today = useQuery({ queryKey: ["today"], queryFn: api.today });
@@ -117,6 +118,12 @@ export function TodayView() {
             render={(task) => <TaskRow key={task.id} task={task} onOpen={setOpen} />}
           />
         </Section>
+      )}
+
+      {t.safe_to_spend && (
+        <div className="cursor-pointer" onClick={() => setScreen("money")}>
+          <SafeCard s={t.safe_to_spend} big={false} />
+        </div>
       )}
 
       {(t.catch_up_count > 0 || t.inbox_count > 0 || t.elsewhere.length > 0) && (

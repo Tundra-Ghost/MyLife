@@ -74,6 +74,10 @@ pub fn tick(app: &AppHandle) {
         if let Err(e) = backup::daily_if_due(conn, &state.paths, now) {
             eprintln!("Daily backup failed: {e}");
         }
+        // Money alerts (bills, promos, wish list, subscriptions). Never blocks reminders.
+        if let Err(e) = crate::modules::money::alerts::run_if_due(conn, now) {
+            eprintln!("Money alerts failed: {}", e.to_string().chars().take(80).collect::<String>());
+        }
         let result = runner::run(conn, now).and_then(|_| reminders::deliver(conn, now));
         match result {
             Ok(n) => n,
