@@ -365,3 +365,21 @@ export const moneyApi = {
   addWish: (title: string, data: Wish["data"]) => invoke<Wish>("wish_add", { title, data }),
   decideWish: (id: string, bought: boolean) => invoke<void>("wish_decide", { id, bought }),
 };
+
+export type PlaidEnv = "sandbox" | "production";
+export interface PlaidStatus {
+  configured: boolean;
+  env: PlaidEnv | null;
+  items: { item_id: string; institution: string }[];
+  link: { state: "idle" | "waiting" | "done" | "failed"; institution?: string; message?: string };
+  last_sync_at: string | null;
+  last_error: string | null;
+}
+
+export const plaidApi = {
+  status: () => invoke<PlaidStatus>("plaid_status"),
+  saveKeys: (clientId: string, secret: string, env: PlaidEnv) => invoke<void>("plaid_save_keys", { clientId, secret, env }),
+  connect: (updateItem: string | null) => invoke<void>("plaid_connect", { updateItem }),
+  syncNow: () => invoke<number>("plaid_sync_now"),
+  disconnect: (itemId: string) => invoke<void>("plaid_disconnect", { itemId }),
+};

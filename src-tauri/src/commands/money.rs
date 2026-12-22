@@ -241,3 +241,43 @@ pub fn wish_add(state: State<AppState>, title: String, data: WishData) -> CmdRes
 pub fn wish_decide(state: State<AppState>, id: String, bought: bool) -> CmdResult<()> {
     with_db(&state, |c| goals::decide_wish(c, &id, bought))
 }
+
+// ---- Plaid ----
+
+use crate::integrations::plaid::{self, Env, Status as PlaidStatus};
+
+#[tauri::command]
+pub fn plaid_status(state: State<AppState>) -> CmdResult<PlaidStatus> {
+    with_db(&state, plaid::status)
+}
+
+#[tauri::command]
+pub fn plaid_save_keys(state: State<AppState>, client_id: String, secret: String, env: Env) -> CmdResult<()> {
+    let guard = state.conn.lock().map_err(|_| "App state is broken.".to_string())?;
+    let c = guard.as_ref().ok_or("Locked.")?;
+    plaid::save_keys(c, &client_id, &secret, env)
+}
+
+/// Opens Plaid in the browser. `update_item` reconnects a bank instead.
+#[tauri::command]
+pub async fn plaid_connect(app: tauri::AppHandle, update_item: Option<String>) -> CmdResult<()> {
+    tauri::async_runtime::spawn_blocking(move || plaid::begin_link(app, update_item)).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn plaid_sync_now(app: tauri::AppHandle) -> CmdResult<usize> {
+    use tauri::{Emitter, Manager};
+    tauri::async_runtime::spawn_blocking(move || {
+        let r = plaid::sync(&app.state::<AppState>());
+        let _ = app.emit(crate::agent::CHANGED_EVENT, ());
+        r
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn plaid_disconnect(app: tauri::AppHandle, item_id: String) -> CmdResult<()> {
+    use tauri::Manager;
+    tauri::async_runtime::spawn_blocking(move || plaid::disconnect(&app.state::<AppState>(), &item_id)).await.map_err(|e| e.to_string())?
+}

@@ -15,6 +15,7 @@
 - Savings goals and the 72-hour wish list ("Still want it?").
 - Rental money kept apart, with a CSV export for taxes.
 - Net worth trend.
+- Plaid bank links with your own free keys: connect in the browser, balances and transactions sync every 5 minutes, Reconnect when a bank asks, Disconnect keeps all history.
 
 ## Phase 2, module 2: Gym
 

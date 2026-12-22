@@ -7,6 +7,7 @@ import { formatDay, formatTime } from "./time";
 import { localDate } from "./capture/parse";
 import { Button, Section, ShortList, useRefresh } from "./ui";
 import { GoogleSettings } from "./GoogleSettings";
+import { PlaidSettings } from "../modules/money/PlaidSettings";
 
 function when(iso: string) {
   return `${formatDay(localDate(new Date(iso)))} ${formatTime(iso)}`;
@@ -110,6 +111,7 @@ export function SettingsView() {
     <div className="mx-auto max-w-2xl space-y-8">
       <h1 className="text-2xl font-semibold">Settings</h1>
       <GoogleSettings />
+      <PlaidSettings />
       <Section title="Backups">
         <p className="text-sm text-slate-400">
           MyLife backs up once a day. Backups stay encrypted with your app password. A cloud-synced folder like OneDrive keeps a copy off this PC.

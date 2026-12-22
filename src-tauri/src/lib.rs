@@ -427,6 +427,11 @@ pub fn run() {
             commands::money::wish_decide,
             commands::money::money_overview,
             commands::money::money_set_payday,
+            commands::money::plaid_status,
+            commands::money::plaid_save_keys,
+            commands::money::plaid_connect,
+            commands::money::plaid_sync_now,
+            commands::money::plaid_disconnect,
         ])
         .run(tauri::generate_context!())
         .expect("error while running MyLife");

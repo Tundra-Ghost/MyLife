@@ -58,6 +58,9 @@ pub fn sync_all(app: &AppHandle) {
     if let Ok(r) = crate::integrations::gcal::sync(&state) {
         changed |= r.pulled + r.pushed > 0;
     }
+    if let Ok(n) = crate::integrations::plaid::sync(&state) {
+        changed |= n > 0;
+    }
     if changed {
         let _ = app.emit(CHANGED_EVENT, ());
     }

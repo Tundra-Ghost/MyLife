@@ -37,6 +37,7 @@ import {
   usd0,
 } from "./money";
 import { BillRow } from "./Bills";
+import { PlaidSettings } from "./PlaidSettings";
 
 export function SafeCard({ s, big = true }: { s: O["safe"]; big?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -384,6 +385,8 @@ export function OverviewTab({
           )}
         />
       </Section>
+
+      <PlaidSettings />
 
       {nw.length > 1 && (
         <Section title="Net worth">
