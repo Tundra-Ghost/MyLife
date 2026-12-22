@@ -16,6 +16,7 @@ pub const MIGRATIONS: &[(i64, &str)] = &[
     (3, include_str!("../../../migrations/0003_reminders.sql")),
     (4, include_str!("../../../migrations/0004_calendar_sync.sql")),
     (5, include_str!("../../../migrations/0005_rewards_timers.sql")),
+    (6, include_str!("../../../migrations/0006_money.sql")),
 ];
 
 /// The newest schema version this build knows.

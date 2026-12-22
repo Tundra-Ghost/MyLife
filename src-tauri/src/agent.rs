@@ -58,6 +58,9 @@ pub fn sync_all(app: &AppHandle) {
     if let Ok(r) = crate::integrations::gcal::sync(&state) {
         changed |= r.pulled + r.pushed > 0;
     }
+    if let Ok(n) = crate::integrations::plaid::sync(&state) {
+        changed |= n > 0;
+    }
     if changed {
         let _ = app.emit(CHANGED_EVENT, ());
     }
@@ -73,6 +76,10 @@ pub fn tick(app: &AppHandle) {
         // Spec: daily encrypted backup. A failed backup must not stop reminders.
         if let Err(e) = backup::daily_if_due(conn, &state.paths, now) {
             eprintln!("Daily backup failed: {e}");
+        }
+        // Money alerts (bills, promos, wish list, subscriptions). Never blocks reminders.
+        if let Err(e) = crate::modules::money::alerts::run_if_due(conn, now) {
+            eprintln!("Money alerts failed: {}", e.to_string().chars().take(80).collect::<String>());
         }
         let result = runner::run(conn, now).and_then(|_| reminders::deliver(conn, now));
         match result {

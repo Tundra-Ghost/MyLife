@@ -10,6 +10,7 @@
     "notification:default",
     "global-shortcut:allow-is-registered",
     "dialog:default",
-    "dialog:allow-open"
+    "dialog:allow-open",
+    "dialog:allow-save"
   ]
 }

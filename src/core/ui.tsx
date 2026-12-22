@@ -110,7 +110,7 @@ export const field = "w-full rounded-lg bg-slate-900 px-3 py-2 text-sm outline-n
 export function Field({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
   return (
     <label className={`block space-y-1 text-xs text-slate-400 ${className}`}>
-      <span>{label}</span>
+      <span className="block">{label}</span>
       {children}
     </label>
   );
