@@ -4,6 +4,7 @@
 //! app password. Every command that reads data fails with "Locked." until then.
 
 pub mod agent;
+pub mod commands;
 pub mod db;
 pub mod integrations;
 pub mod modules;
@@ -33,14 +34,14 @@ pub struct AppState {
 }
 
 /// Commands return plain text errors the UI can show as-is.
-type CmdResult<T> = Result<T, String>;
+pub(crate) type CmdResult<T> = Result<T, String>;
 
 fn err(e: DbError) -> String {
     e.to_string()
 }
 
 /// Runs `f` with the open database, or fails with "Locked." if it is locked.
-fn with_db<T>(state: &State<AppState>, f: impl FnOnce(&Connection) -> Result<T, DbError>) -> CmdResult<T> {
+pub(crate) fn with_db<T>(state: &State<AppState>, f: impl FnOnce(&Connection) -> Result<T, DbError>) -> CmdResult<T> {
     let guard = state.conn.lock().map_err(|_| "App state is broken. Restart MyLife.".to_string())?;
     match guard.as_ref() {
         Some(c) => f(c).map_err(err),
@@ -352,6 +353,11 @@ pub fn run() {
             review_skip_brief,
             review_shutdown,
             review_set_top3,
+            commands::google::google_info,
+            commands::google::google_save_client,
+            commands::google::google_connect,
+            commands::google::google_disconnect,
+            commands::google::gcal_sync_now,
         ])
         .run(tauri::generate_context!())
         .expect("error while running MyLife");

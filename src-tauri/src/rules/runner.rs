@@ -239,6 +239,7 @@ mod tests {
             &NewTask { title: "Call bank".into(), data: tasks::TaskData { due_on: Some("2026-10-07".into()), ..Default::default() }, ..Default::default() },
         )
         .unwrap();
+        backdate_items(&c, ak(6, 0, 0));
         run(&c, ak(6, 12, 1)).unwrap();
         // Fires at 9 AM on the due date.
         assert!(deliver(&c, ak(7, 8, 59)).unwrap().is_empty());
@@ -251,6 +252,7 @@ mod tests {
             &NewTask { title: "Email".into(), data: tasks::TaskData { due_on: Some("2026-10-08".into()), ..Default::default() }, ..Default::default() },
         )
         .unwrap();
+        backdate_items(&c, ak(6, 0, 0));
         run(&c, ak(6, 12, 2)).unwrap();
         tasks::update(&c, &t2.id, &tasks::TaskPatch { due_on: Some(Some("2026-10-09".into())), ..Default::default() }).unwrap();
         run(&c, ak(6, 12, 3)).unwrap();

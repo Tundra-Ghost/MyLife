@@ -1,4 +1,4 @@
-// Settings: backups and restore.
+// Settings: Google Calendar, backups and restore.
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { open } from "@tauri-apps/plugin-dialog";
@@ -6,6 +6,7 @@ import { api, errorText } from "./api";
 import { formatDay, formatTime } from "./time";
 import { localDate } from "./capture/parse";
 import { Button, Section, ShortList, useRefresh } from "./ui";
+import { GoogleSettings } from "./GoogleSettings";
 
 function when(iso: string) {
   return `${formatDay(localDate(new Date(iso)))} ${formatTime(iso)}`;
@@ -108,6 +109,7 @@ export function SettingsView() {
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <h1 className="text-2xl font-semibold">Settings</h1>
+      <GoogleSettings />
       <Section title="Backups">
         <p className="text-sm text-slate-400">
           MyLife backs up once a day. Backups stay encrypted with your app password. A cloud-synced folder like OneDrive keeps a copy off this PC.
