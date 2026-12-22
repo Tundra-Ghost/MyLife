@@ -65,6 +65,8 @@ export interface Today {
   must_do_id: string | null;
   brief_done: boolean;
   shutdown_done: boolean;
+  /** Counts from other modules, like "3 chores to do". */
+  elsewhere: { screen: string; label: string }[];
 }
 
 export interface CalEvent {

@@ -119,8 +119,13 @@ export function TodayView() {
         </Section>
       )}
 
-      {(t.catch_up_count > 0 || t.inbox_count > 0) && (
+      {(t.catch_up_count > 0 || t.inbox_count > 0 || t.elsewhere.length > 0) && (
         <div className="flex flex-wrap gap-2">
+          {t.elsewhere.map((e) => (
+            <Button key={e.screen + e.label} onClick={() => setScreen(e.screen)}>
+              {e.label}
+            </Button>
+          ))}
           {t.catch_up_count > 0 && (
             <Button kind="action" onClick={() => setScreen("tasks")}>
               {t.catch_up_count} in Catch-up. Pick one.

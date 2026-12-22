@@ -1,5 +1,20 @@
 # Changelog
 
+## Phase 2, module 1: Chores
+
+- Chores screen (Alt+4): daily, weekly, and monthly chores by room or zone.
+- "To do now" list. Missed chores reset for the new day, week, or month instead of piling up.
+- 10-minute reset: picks chores that fit 10 minutes and runs a countdown.
+- Chore roulette picks one for you.
+- Zone of the week: one area gets a deeper clean each week, on rotation.
+- Timers for the washer, dryer, dishwasher, or anything. They ring until you tap Done.
+- Trash night reminder the evening before pickup.
+- Printable shared chore chart for renters.
+- One-click starter chore list.
+- XP for finished tasks and chores (rewards).
+- Today shows how many chores are left.
+- Migration 0005: XP log, timer reminders.
+
 ## Phase 1, step 5: Google Calendar sync
 
 - Two-way sync with your main Google calendar, every 5 minutes. "Sync now" in Settings.

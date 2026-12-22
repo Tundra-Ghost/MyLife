@@ -40,6 +40,25 @@ pub struct Today {
     pub must_do_id: Option<String>,
     pub brief_done: bool,
     pub shutdown_done: bool,
+    /// Calm counts from other modules, like "3 chores to do". Each opens its screen.
+    pub elsewhere: Vec<DueCount>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct DueCount {
+    /// Screen id in the UI (src/core/Layout.tsx).
+    pub screen: String,
+    pub label: String,
+}
+
+/// Each module adds a line here when it has something due today.
+fn elsewhere(conn: &Connection, now: DateTime<Utc>) -> Result<Vec<DueCount>, DbError> {
+    let mut out = Vec::new();
+    let chores = super::chores::due_count(conn, now)?;
+    if chores > 0 {
+        out.push(DueCount { screen: "chores".into(), label: format!("{chores} {} to do", if chores == 1 { "chore" } else { "chores" }) });
+    }
+    Ok(out)
 }
 
 pub fn build(conn: &Connection, now: DateTime<Utc>) -> Result<Today, DbError> {
@@ -102,6 +121,7 @@ pub fn build(conn: &Connection, now: DateTime<Utc>) -> Result<Today, DbError> {
         catch_up_count: tasks::list(conn, TaskView::CatchUp, now)?.len(),
         inbox_count: tasks::list(conn, TaskView::Inbox, now)?.len(),
         must_do_id,
+        elsewhere: elsewhere(conn, now)?,
         brief_done: flags.brief_done,
         shutdown_done: flags.shutdown_done,
     })

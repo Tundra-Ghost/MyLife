@@ -16,6 +16,8 @@ use super::timeline;
 use crate::db::{ids, DbError};
 
 pub const STEP_OF: &str = "step_of";
+/// XP for finishing a task (spec: rewards).
+pub const TASK_XP: i64 = 10;
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
@@ -252,6 +254,12 @@ pub fn set_done(conn: &Connection, id: &str, done: bool) -> Result<Task, DbError
         params![id, if done { "done" } else { "active" }, serde_json::to_string(&t.data)?, ids::now_iso()],
     )?;
     timeline::log(conn, Some(id), if done { "task_done" } else { "task_reopened" }, None)?;
+    // Rewards: XP only on a real change, so toggling can't farm points.
+    if done && t.status != "done" {
+        super::rewards::award(conn, Some(id), "task", TASK_XP)?;
+    } else if !done && t.status == "done" {
+        super::rewards::take_back(conn, id, "task")?;
+    }
     get(conn, id)
 }
 

@@ -358,6 +358,20 @@ pub fn run() {
             commands::google::google_connect,
             commands::google::google_disconnect,
             commands::google::gcal_sync_now,
+            commands::chores::chores_board,
+            commands::chores::chore_create,
+            commands::chores::chore_update,
+            commands::chores::chore_archive,
+            commands::chores::chore_set_done,
+            commands::chores::chores_reset_pick,
+            commands::chores::chores_roulette,
+            commands::chores::chores_seed_starters,
+            commands::chores::chores_set_trash_day,
+            commands::chores::timer_start,
+            commands::chores::timers_running,
+            commands::chores::timer_cancel,
+            commands::chores::rewards_summary,
+            commands::chores::rewards_set_enabled,
         ])
         .run(tauri::generate_context!())
         .expect("error while running MyLife");
