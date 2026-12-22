@@ -3,3 +3,4 @@
 
 pub mod chores;
 pub mod google;
+pub mod gym;

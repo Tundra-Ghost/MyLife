@@ -1,5 +1,19 @@
 # Changelog
 
+## Phase 2, module 2: Gym
+
+- Routine builder: 5 questions, then a beginner plan (for example, 3-day full body).
+- Two gym profiles: Planet Fitness and your local gym. Exercises swap to fit each gym, like Smith machine squats at Planet Fitness.
+- Exercise library with a short how-to and the muscles each move works.
+- Phase 0: for the first 2 weeks, just show up. "I went" counts.
+- Fast workout log: last session's numbers next to each exercise, one tap logs a set.
+- Auto progression: hit all your reps and the weight goes up next time.
+- 10-minute version of every workout. It keeps the streak.
+- Gym blocks on the calendar, a "leave in 15 minutes" alert, and a bag check the night before.
+- After 2 missed gym days, a no-guilt "what got in the way?" and an easy way to change days.
+- 4-week check-in. Swap any exercise in the plan.
+- Charts for visits per week and lift numbers.
+
 ## Phase 2, module 1: Chores
 
 - Chores screen (Alt+4): daily, weekly, and monthly chores by room or zone.

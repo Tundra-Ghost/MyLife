@@ -58,6 +58,9 @@ fn elsewhere(conn: &Connection, now: DateTime<Utc>) -> Result<Vec<DueCount>, DbE
     if chores > 0 {
         out.push(DueCount { screen: "chores".into(), label: format!("{chores} {} to do", if chores == 1 { "chore" } else { "chores" }) });
     }
+    if let Some(line) = super::gym::today_line(conn, now)? {
+        out.push(DueCount { screen: "gym".into(), label: line });
+    }
     Ok(out)
 }
 

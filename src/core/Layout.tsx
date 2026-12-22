@@ -12,6 +12,7 @@ import { CalendarView } from "../modules/calendar/CalendarView";
 import { RulesView } from "./RulesView";
 import { SettingsView } from "./SettingsView";
 import { ChoresView } from "../modules/chores/ChoresView";
+import { GymView } from "../modules/gym/GymView";
 
 /** Sidebar, in groups. Alt+1 to Alt+9 open the first nine. */
 const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
@@ -22,6 +23,7 @@ const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
       { id: "calendar", label: "Calendar" },
       { id: "tasks", label: "Tasks" },
       { id: "chores", label: "Chores" },
+      { id: "gym", label: "Gym" },
       { id: "rules", label: "Reminders" },
     ],
   },
@@ -34,6 +36,7 @@ const SCREENS: Record<string, () => JSX.Element | null> = {
   calendar: CalendarView,
   tasks: TasksView,
   chores: ChoresView,
+  gym: GymView,
   rules: RulesView,
   settings: SettingsView,
 };

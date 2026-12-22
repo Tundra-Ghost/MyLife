@@ -2,6 +2,7 @@
 
 pub mod calendar;
 pub mod chores;
+pub mod gym;
 pub mod review;
 pub mod rewards;
 pub mod timers;

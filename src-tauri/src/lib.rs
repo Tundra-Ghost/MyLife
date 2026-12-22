@@ -372,6 +372,21 @@ pub fn run() {
             commands::chores::timer_cancel,
             commands::chores::rewards_summary,
             commands::chores::rewards_set_enabled,
+            commands::gym::gym_board,
+            commands::gym::gym_library,
+            commands::gym::gym_create_plan,
+            commands::gym::gym_set_schedule,
+            commands::gym::gym_swap,
+            commands::gym::gym_save_profile,
+            commands::gym::gym_start,
+            commands::gym::gym_log_set,
+            commands::gym::gym_delete_set,
+            commands::gym::gym_finish,
+            commands::gym::gym_discard,
+            commands::gym::gym_answer_missed,
+            commands::gym::gym_checkin,
+            commands::gym::gym_stats,
+            commands::gym::gym_lift_history,
         ])
         .run(tauri::generate_context!())
         .expect("error while running MyLife");

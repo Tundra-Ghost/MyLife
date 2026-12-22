@@ -1,0 +1,61 @@
+[
+  { "id": "barbell_back_squat", "name": "Barbell back squat", "pattern": "squat", "equipment": ["barbell", "rack"], "muscles": ["quads", "glutes", "core"], "howto": "Bar on your upper back. Feet shoulder width. Sit down and back until thighs are level, then stand up. Keep your chest up." },
+  { "id": "smith_squat", "name": "Smith machine squat", "pattern": "squat", "equipment": ["smith"], "muscles": ["quads", "glutes"], "howto": "Bar on your upper back, feet a little in front of you. Sit down until thighs are level, then push up through your heels." },
+  { "id": "leg_press", "name": "Leg press", "pattern": "squat", "equipment": ["machine"], "muscles": ["quads", "glutes"], "howto": "Feet shoulder width on the plate. Lower until knees reach about 90 degrees, then press back. Don't lock your knees hard." },
+  { "id": "goblet_squat", "name": "Goblet squat", "pattern": "squat", "equipment": ["dumbbell"], "muscles": ["quads", "glutes", "core"], "howto": "Hold one dumbbell at your chest. Sit down between your heels, elbows inside knees, then stand up tall." },
+  { "id": "bodyweight_squat", "name": "Bodyweight squat", "pattern": "squat", "equipment": [], "muscles": ["quads", "glutes"], "howto": "Arms out in front. Sit back and down as low as is comfortable, then stand up." },
+
+  { "id": "barbell_rdl", "name": "Romanian deadlift (barbell)", "pattern": "hinge", "equipment": ["barbell"], "muscles": ["hamstrings", "glutes", "lower back"], "howto": "Soft knees. Push your hips back and slide the bar down your thighs until you feel a stretch, then stand up by driving hips forward. Flat back." },
+  { "id": "smith_rdl", "name": "Romanian deadlift (Smith)", "pattern": "hinge", "equipment": ["smith"], "muscles": ["hamstrings", "glutes"], "howto": "Stand close to the bar. Push hips back with a flat back until you feel a hamstring stretch, then stand up." },
+  { "id": "dumbbell_rdl", "name": "Romanian deadlift (dumbbells)", "pattern": "hinge", "equipment": ["dumbbell"], "muscles": ["hamstrings", "glutes"], "howto": "Dumbbells in front of your thighs. Push hips back with a flat back, lower to mid-shin, then stand up." },
+  { "id": "back_extension", "name": "Back extension", "pattern": "hinge", "equipment": ["machine"], "muscles": ["lower back", "glutes", "hamstrings"], "howto": "Hips on the pad. Lower your upper body, then raise it until your body is straight. Don't arch past straight." },
+  { "id": "glute_bridge", "name": "Glute bridge", "pattern": "hinge", "equipment": [], "muscles": ["glutes", "hamstrings"], "howto": "Lie on your back, knees bent. Squeeze your glutes and lift your hips until your body is straight from knees to shoulders." },
+
+  { "id": "dumbbell_lunge", "name": "Dumbbell walking lunge", "pattern": "lunge", "equipment": ["dumbbell"], "muscles": ["quads", "glutes"], "howto": "Dumbbells at your sides. Step forward and lower until both knees bend about 90 degrees. Push up and step into the next one." },
+  { "id": "smith_split_squat", "name": "Smith split squat", "pattern": "lunge", "equipment": ["smith"], "muscles": ["quads", "glutes"], "howto": "One foot forward, one back, bar on your back. Lower straight down, then push up. Do all reps, then switch legs." },
+  { "id": "bodyweight_lunge", "name": "Reverse lunge", "pattern": "lunge", "equipment": [], "muscles": ["quads", "glutes"], "howto": "Step one foot back and lower until your back knee nearly touches the floor. Push back up. Alternate legs." },
+
+  { "id": "leg_curl", "name": "Leg curl machine", "pattern": "leg_curl", "equipment": ["machine"], "muscles": ["hamstrings"], "howto": "Pad just above your heels. Curl your heels toward you, pause, and lower slowly." },
+  { "id": "dumbbell_leg_curl", "name": "Stability ball or dumbbell leg curl", "pattern": "leg_curl", "equipment": ["dumbbell"], "muscles": ["hamstrings"], "howto": "Lie face down on a bench with a light dumbbell between your feet. Curl your heels up, then lower slowly." },
+  { "id": "leg_extension", "name": "Leg extension", "pattern": "leg_ext", "equipment": ["machine"], "muscles": ["quads"], "howto": "Pad on your shins. Straighten your legs, pause, and lower slowly." },
+
+  { "id": "barbell_bench", "name": "Barbell bench press", "pattern": "push_h", "equipment": ["barbell", "bench", "rack"], "muscles": ["chest", "triceps", "front shoulders"], "howto": "Eyes under the bar. Grip a little wider than shoulders. Lower to mid-chest, then press up. Use a spotter or safeties." },
+  { "id": "smith_bench", "name": "Smith machine bench press", "pattern": "push_h", "equipment": ["smith", "bench"], "muscles": ["chest", "triceps"], "howto": "Bench under the bar so it lowers to mid-chest. Lower with control, press up." },
+  { "id": "dumbbell_bench", "name": "Dumbbell bench press", "pattern": "push_h", "equipment": ["dumbbell", "bench"], "muscles": ["chest", "triceps", "front shoulders"], "howto": "Dumbbells over your chest. Lower until elbows are just below the bench, then press up and slightly in." },
+  { "id": "chest_press_machine", "name": "Chest press machine", "pattern": "push_h", "equipment": ["machine"], "muscles": ["chest", "triceps"], "howto": "Handles at chest height. Press forward until arms are straight, then return slowly." },
+  { "id": "push_up", "name": "Push-up", "pattern": "push_h", "equipment": [], "muscles": ["chest", "triceps", "core"], "howto": "Hands under shoulders, body straight. Lower your chest to just above the floor, then push up. Knees down is fine." },
+
+  { "id": "barbell_ohp", "name": "Barbell overhead press", "pattern": "push_v", "equipment": ["barbell", "rack"], "muscles": ["shoulders", "triceps"], "howto": "Bar at your collarbone. Squeeze glutes and press straight up, moving your head back then through. Lower to start." },
+  { "id": "dumbbell_shoulder_press", "name": "Dumbbell shoulder press", "pattern": "push_v", "equipment": ["dumbbell"], "muscles": ["shoulders", "triceps"], "howto": "Seated or standing, dumbbells at shoulder height. Press up until arms are straight, then lower slowly." },
+  { "id": "shoulder_press_machine", "name": "Shoulder press machine", "pattern": "push_v", "equipment": ["machine"], "muscles": ["shoulders", "triceps"], "howto": "Handles at shoulder height. Press up, then lower with control." },
+  { "id": "pike_push_up", "name": "Pike push-up", "pattern": "push_v", "equipment": [], "muscles": ["shoulders", "triceps"], "howto": "Hips high in an upside-down V. Bend your elbows to lower your head toward the floor, then push back up." },
+
+  { "id": "barbell_row", "name": "Barbell row", "pattern": "pull_h", "equipment": ["barbell"], "muscles": ["upper back", "lats", "biceps"], "howto": "Hinge forward with a flat back. Pull the bar to your lower ribs, squeeze your shoulder blades, then lower." },
+  { "id": "seated_cable_row", "name": "Seated cable row", "pattern": "pull_h", "equipment": ["cable"], "muscles": ["upper back", "lats", "biceps"], "howto": "Sit tall. Pull the handle to your stomach, shoulders back, then let it go forward with control." },
+  { "id": "row_machine", "name": "Row machine", "pattern": "pull_h", "equipment": ["machine"], "muscles": ["upper back", "lats"], "howto": "Chest on the pad. Pull the handles back, squeeze your shoulder blades, then return slowly." },
+  { "id": "dumbbell_row", "name": "One-arm dumbbell row", "pattern": "pull_h", "equipment": ["dumbbell", "bench"], "muscles": ["lats", "upper back", "biceps"], "howto": "One hand and knee on a bench. Pull the dumbbell to your hip, then lower. Do all reps, then switch." },
+  { "id": "inverted_row", "name": "Inverted row", "pattern": "pull_h", "equipment": ["smith"], "muscles": ["upper back", "biceps"], "howto": "Lie under a bar set at waist height. Hold it and pull your chest to the bar with your body straight." },
+
+  { "id": "lat_pulldown", "name": "Lat pulldown", "pattern": "pull_v", "equipment": ["cable"], "muscles": ["lats", "biceps"], "howto": "Grip a little wider than shoulders. Pull the bar to your upper chest, elbows down, then let it rise slowly." },
+  { "id": "assisted_pull_up", "name": "Assisted pull-up machine", "pattern": "pull_v", "equipment": ["machine"], "muscles": ["lats", "biceps"], "howto": "Knees on the pad. Pull your chin over the bar, then lower all the way. More weight means more help." },
+  { "id": "pull_up", "name": "Pull-up", "pattern": "pull_v", "equipment": ["rack"], "muscles": ["lats", "biceps"], "howto": "Hang from the bar. Pull until your chin is over it, then lower all the way." },
+  { "id": "dumbbell_pullover", "name": "Dumbbell pullover", "pattern": "pull_v", "equipment": ["dumbbell", "bench"], "muscles": ["lats", "chest"], "howto": "Lie across a bench holding one dumbbell over your chest. Lower it behind your head with soft elbows, then pull it back up." },
+
+  { "id": "dumbbell_curl", "name": "Dumbbell curl", "pattern": "biceps", "equipment": ["dumbbell"], "muscles": ["biceps"], "howto": "Elbows at your sides. Curl the weights up, then lower slowly. No swinging." },
+  { "id": "cable_curl", "name": "Cable curl", "pattern": "biceps", "equipment": ["cable"], "muscles": ["biceps"], "howto": "Face the cable, bar low. Curl up with elbows still, then lower slowly." },
+  { "id": "triceps_pushdown", "name": "Triceps pushdown", "pattern": "triceps", "equipment": ["cable"], "muscles": ["triceps"], "howto": "Face the cable, elbows at your sides. Push the bar or rope down until arms are straight, then let it up slowly." },
+  { "id": "dumbbell_overhead_extension", "name": "Overhead triceps extension", "pattern": "triceps", "equipment": ["dumbbell"], "muscles": ["triceps"], "howto": "Hold one dumbbell overhead with both hands. Lower it behind your head, then straighten your arms." },
+  { "id": "bench_dip", "name": "Bench dip", "pattern": "triceps", "equipment": ["bench"], "muscles": ["triceps"], "howto": "Hands on a bench behind you. Lower until elbows are at 90 degrees, then push up." },
+  { "id": "lateral_raise", "name": "Lateral raise", "pattern": "shoulder_side", "equipment": ["dumbbell"], "muscles": ["side shoulders"], "howto": "Light dumbbells at your sides. Raise them out to shoulder height with soft elbows, then lower slowly." },
+
+  { "id": "plank", "name": "Plank", "pattern": "core", "equipment": [], "muscles": ["core"], "howto": "Forearms on the floor, body straight from head to heels. Hold. Log seconds as reps." },
+  { "id": "cable_crunch", "name": "Cable crunch", "pattern": "core", "equipment": ["cable"], "muscles": ["abs"], "howto": "Kneel facing the cable, rope by your head. Curl your ribs toward your hips, then return." },
+  { "id": "ab_crunch_machine", "name": "Ab crunch machine", "pattern": "core", "equipment": ["machine"], "muscles": ["abs"], "howto": "Hold the handles. Crunch forward using your abs, then return slowly." },
+  { "id": "dead_bug", "name": "Dead bug", "pattern": "core", "equipment": [], "muscles": ["core"], "howto": "On your back, arms up and knees over hips. Lower one arm and the opposite leg, keep your lower back down, switch." },
+
+  { "id": "calf_raise_machine", "name": "Calf raise machine", "pattern": "calf", "equipment": ["machine"], "muscles": ["calves"], "howto": "Balls of your feet on the edge. Rise as high as you can, pause, then lower for a full stretch." },
+  { "id": "smith_calf_raise", "name": "Smith calf raise", "pattern": "calf", "equipment": ["smith"], "muscles": ["calves"], "howto": "Bar on your back, balls of your feet on a plate. Rise up, pause, lower slowly." },
+  { "id": "bodyweight_calf_raise", "name": "Calf raise", "pattern": "calf", "equipment": [], "muscles": ["calves"], "howto": "Stand on a step edge. Rise up on your toes, then lower below the step." },
+
+  { "id": "cardio_10", "name": "Cardio machine", "pattern": "cardio", "equipment": [], "muscles": ["heart"], "howto": "Treadmill, bike, or stair climber at a pace where you can still talk. Log minutes as reps." }
+]
