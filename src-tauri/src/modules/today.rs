@@ -73,6 +73,9 @@ fn elsewhere(conn: &Connection, now: DateTime<Utc>) -> Result<Vec<DueCount>, DbE
         };
         out.push(DueCount { screen: "money".into(), label });
     }
+    for (screen, label) in super::life::dashboard::today_lines(conn, now)? {
+        out.push(DueCount { screen, label });
+    }
     if let Some(line) = super::gym::today_line(conn, now)? {
         out.push(DueCount { screen: "gym".into(), label: line });
     }

@@ -3,6 +3,7 @@
 pub mod calendar;
 pub mod chores;
 pub mod gym;
+pub mod life;
 pub mod money;
 pub mod review;
 pub mod rewards;
