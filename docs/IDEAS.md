@@ -16,3 +16,5 @@ New ideas go here instead of into the build (build rule 3).
 - Outlook (Microsoft Graph) and IMAP for email.
 - "Leave in 15 minutes" alerts with drive time (events need a location first).
 - US holidays on the calendar (Nager.Date).
+- Read text from PDFs too (Windows OCR reads images only).
+- Alaska state holidays (Seward's Day, Alaska Day) as an option.

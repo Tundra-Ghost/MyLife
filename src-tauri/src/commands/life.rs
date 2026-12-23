@@ -126,6 +126,33 @@ pub fn life_open_file(state: State<AppState>, file_id: String) -> CmdResult<()> 
     crate::integrations::util::open_path(&path)
 }
 
+#[derive(serde::Serialize)]
+pub struct FileText {
+    pub text: String,
+    pub receipt: crate::integrations::ocr::ReceiptGuess,
+}
+
+/// Reads the text in a linked photo or scan, offline, and saves it for
+/// search. Runs outside the database lock because it can take a moment.
+#[tauri::command]
+pub async fn life_file_read(app: tauri::AppHandle, file_id: String) -> CmdResult<FileText> {
+    use crate::integrations::{ocr, with_conn};
+    use tauri::Manager;
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = app.state::<AppState>();
+        let path = with_conn(&state, |c| items::file_path(c, &file_id))?;
+        let text = ocr::read_image(&path)?;
+        if text.trim().is_empty() {
+            return Err("No text found in that image.".to_string());
+        }
+        with_conn(&state, |c| items::set_file_text(c, &file_id, &text))?;
+        let receipt = ocr::guess_receipt(&text, crate::db::ids::local_today(Utc::now()));
+        Ok(FileText { text, receipt })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 // ---------- Upkeep and the library ----------
 
 #[tauri::command]
