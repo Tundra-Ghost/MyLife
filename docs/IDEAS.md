@@ -6,3 +6,7 @@ New ideas go here instead of into the build (build rule 3).
 - Import more exercises (and pictures) from the free wger database.
 - Turn bank category names into your own tags with a mapping table.
 - Show what the subscription merchant name maps to, with a friendly name you can edit.
+- OCR for linked receipts and scans (Windows has a built-in OCR engine) so documents become searchable.
+- Weather triggers for "first freeze" (winterize checklist) and "heavy snow" (roof check) once NWS is wired in.
+- Suggest a time slot this week for due car service, like the spec's oil change example.
+- Turn journal notes with dates into calendar events.

@@ -81,6 +81,14 @@ pub fn tick(app: &AppHandle) {
         if let Err(e) = crate::modules::money::alerts::run_if_due(conn, now) {
             eprintln!("Money alerts failed: {}", e.to_string().chars().take(80).collect::<String>());
         }
+        // Life modules: upkeep, expiry dates, birthdays, meds, rent.
+        if let Err(e) = crate::modules::life::alerts::run_if_due(conn, now) {
+            eprintln!("Life alerts failed: {}", e.to_string().chars().take(80).collect::<String>());
+        }
+        // Away mode sets chores and gym reminders aside before they show.
+        if let Err(e) = crate::modules::life::travel::sweep(conn, now) {
+            eprintln!("Away sweep failed: {}", e.to_string().chars().take(80).collect::<String>());
+        }
         let result = runner::run(conn, now).and_then(|_| reminders::deliver(conn, now));
         match result {
             Ok(n) => n,

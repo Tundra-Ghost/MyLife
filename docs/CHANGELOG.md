@@ -1,5 +1,22 @@
 # Changelog
 
+## Phase 3: Life sections
+
+- New Life group in the sidebar: Home, Vehicles, Health, People, Documents, Rentals, Receipts, Preparedness, Career, Meals, Digital life, Journal, Goals, Travel. Each one is a list of things with their own fields, and any section can be hidden.
+- Life overview: one tile per section with a calm line like "1 item due soon", plus everything due across your life.
+- Upkeep jobs on anything: every so many days, every so many miles or hours, both (whichever comes first), once a year on a date, or one time. "Done" logs it, with an optional date, cost, reading, and note. Done from the reminder list counts too.
+- Reminder library with the spec's ready-made jobs: home, Alaska seasonal (studded tires, PFD, block heater, spigots), vehicle, safety, money, life admin, odd but useful, digital. Law-based dates show their source and ask you to confirm them each year.
+- Dates in fields remind on their own: registration, insurance, warranties, ID expiry (passport 9 months out), certifications, domains, points expiry, lease end, trips, flight check-in 24 hours before.
+- Vehicles: mileage log, service history with costs, fuel log with MPG, VIN lookup and recall check from NHTSA (free, only on a button press).
+- Health (private): med dose reminders that keep their time, pill counts that count down, a "Request refill" task under 7 days, and a daily check-in that links energy to sleep.
+- People: birthdays 2 weeks out with a gift task at 10 days, and "you haven't talked to X in N days" nudges.
+- Meals: shopping list, pantry counts that add low items to the list, recipes, and a week meal plan that builds the list.
+- Rentals: rent ledger per tenant, reminders 1 and 3 days late, a polite late notice draft you review and send yourself, turnover checklist 45 days before lease end, and rent received by year.
+- Receipts: return-by and warranty end worked out from the purchase date.
+- Goals and habits: daily habit checks with streaks. Career: study minutes and streaks per skill.
+- Travel: away mode pauses chores and gym and holds home jobs until you're back.
+- Checklists on any item, from ready lists (winterize, spring, turnover, move-in, packing, Alaska winter trip, go bag, outage). Link files (scans, manuals, receipts) to any item; the file stays where it is.
+
 ## Phase 2, module 3: Money
 
 - Money screen with tabs: Overview, Bills, Spending, Debt-free, Subscriptions, Goals and wish list, Rental.
