@@ -9,16 +9,58 @@
           "id": "appliance",
           "name": "Appliance",
           "plural": "Appliances",
-          "templates": ["furnace_filter", "dryer_vent", "fridge_coils", "water_heater_flush", "dishwasher_filter", "range_hood_filter", "disposal_clean"],
+          "templates": [
+            "furnace_filter",
+            "dryer_vent",
+            "fridge_coils",
+            "water_heater_flush",
+            "dishwasher_filter",
+            "range_hood_filter",
+            "disposal_clean"
+          ],
           "fields": [
-            { "key": "room", "label": "Room", "kind": "text" },
-            { "key": "brand", "label": "Brand", "kind": "text" },
-            { "key": "model", "label": "Model", "kind": "text" },
-            { "key": "serial", "label": "Serial number", "kind": "text" },
-            { "key": "bought_on", "label": "Bought on", "kind": "date" },
-            { "key": "warranty_ends_on", "label": "Warranty ends", "kind": "date", "remind_days": 30, "remind_text": "{title}: warranty ends {date}" },
-            { "key": "filter_size", "label": "Filter or part size", "kind": "text" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "room",
+              "label": "Room",
+              "kind": "text"
+            },
+            {
+              "key": "brand",
+              "label": "Brand",
+              "kind": "text"
+            },
+            {
+              "key": "model",
+              "label": "Model",
+              "kind": "text"
+            },
+            {
+              "key": "serial",
+              "label": "Serial number",
+              "kind": "text"
+            },
+            {
+              "key": "bought_on",
+              "label": "Bought on",
+              "kind": "date"
+            },
+            {
+              "key": "warranty_ends_on",
+              "label": "Warranty ends",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "{title}: warranty ends {date}"
+            },
+            {
+              "key": "filter_size",
+              "label": "Filter or part size",
+              "kind": "text"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -27,13 +69,38 @@
           "plural": "Systems",
           "hint": "Furnace, water heater, roof, well, septic, heat tape.",
           "meter": "hours",
-          "templates": ["furnace_filter", "water_heater_flush", "gutter_check", "heat_tape"],
+          "templates": [
+            "furnace_filter",
+            "water_heater_flush",
+            "gutter_check",
+            "heat_tape"
+          ],
           "fields": [
-            { "key": "location", "label": "Where", "kind": "text" },
-            { "key": "installed_on", "label": "Installed on", "kind": "date" },
-            { "key": "service_company", "label": "Service company", "kind": "text" },
-            { "key": "service_phone", "label": "Service phone", "kind": "phone" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "location",
+              "label": "Where",
+              "kind": "text"
+            },
+            {
+              "key": "installed_on",
+              "label": "Installed on",
+              "kind": "date"
+            },
+            {
+              "key": "service_company",
+              "label": "Service company",
+              "kind": "text"
+            },
+            {
+              "key": "service_phone",
+              "label": "Service phone",
+              "kind": "phone"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -41,8 +108,16 @@
           "name": "Room",
           "plural": "Rooms",
           "fields": [
-            { "key": "paint", "label": "Paint color", "kind": "text" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "paint",
+              "label": "Paint color",
+              "kind": "text"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -51,11 +126,31 @@
           "plural": "Utilities",
           "hint": "Electric, gas, water, trash, internet.",
           "fields": [
-            { "key": "company", "label": "Company", "kind": "text" },
-            { "key": "account_hint", "label": "Account (last 4 only)", "kind": "text" },
-            { "key": "phone", "label": "Phone", "kind": "phone" },
-            { "key": "outage_url", "label": "Outage map", "kind": "url" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "company",
+              "label": "Company",
+              "kind": "text"
+            },
+            {
+              "key": "account_hint",
+              "label": "Account (last 4 only)",
+              "kind": "text"
+            },
+            {
+              "key": "phone",
+              "label": "Phone",
+              "kind": "phone"
+            },
+            {
+              "key": "outage_url",
+              "label": "Outage map",
+              "kind": "url"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -64,10 +159,28 @@
           "plural": "Projects",
           "hint": "Repairs and upgrades you want to do.",
           "fields": [
-            { "key": "room", "label": "Room", "kind": "text" },
-            { "key": "budget_cents", "label": "Budget", "kind": "money" },
-            { "key": "target_on", "label": "Want it done by", "kind": "date", "remind_days": 7, "remind_text": "{title}: target date {date}" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "room",
+              "label": "Room",
+              "kind": "text"
+            },
+            {
+              "key": "budget_cents",
+              "label": "Budget",
+              "kind": "money"
+            },
+            {
+              "key": "target_on",
+              "label": "Want it done by",
+              "kind": "date",
+              "remind_days": 7,
+              "remind_text": "{title}: target date {date}"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -82,19 +195,79 @@
           "name": "Vehicle",
           "plural": "Vehicles",
           "meter": "mi",
-          "templates": ["oil_change", "tire_rotation", "cabin_filter", "engine_air_filter", "wipers", "battery_test", "coolant_check", "studs_on", "studs_off", "block_heater"],
+          "templates": [
+            "oil_change",
+            "tire_rotation",
+            "cabin_filter",
+            "engine_air_filter",
+            "wipers",
+            "battery_test",
+            "coolant_check",
+            "studs_on",
+            "studs_off",
+            "block_heater"
+          ],
           "fields": [
-            { "key": "year", "label": "Year", "kind": "number" },
-            { "key": "make", "label": "Make", "kind": "text" },
-            { "key": "model", "label": "Model", "kind": "text" },
-            { "key": "vin", "label": "VIN", "kind": "text" },
-            { "key": "plate", "label": "Plate", "kind": "text" },
-            { "key": "registration_expires_on", "label": "Registration expires", "kind": "date", "remind_days": 30, "ladder": 3, "remind_text": "{title}: registration expires {date}" },
-            { "key": "insurance_company", "label": "Insurance company", "kind": "text" },
-            { "key": "insurance_renews_on", "label": "Insurance renews", "kind": "date", "remind_days": 30, "remind_text": "{title}: insurance renews {date}" },
-            { "key": "tire_size", "label": "Tire size", "kind": "text" },
-            { "key": "oil_type", "label": "Oil type", "kind": "text" },
-            { "key": "fault_codes", "label": "Fault codes and notes", "kind": "longtext" }
+            {
+              "key": "year",
+              "label": "Year",
+              "kind": "number"
+            },
+            {
+              "key": "make",
+              "label": "Make",
+              "kind": "text"
+            },
+            {
+              "key": "model",
+              "label": "Model",
+              "kind": "text"
+            },
+            {
+              "key": "vin",
+              "label": "VIN",
+              "kind": "text"
+            },
+            {
+              "key": "plate",
+              "label": "Plate",
+              "kind": "text"
+            },
+            {
+              "key": "registration_expires_on",
+              "label": "Registration expires",
+              "kind": "date",
+              "remind_days": 30,
+              "ladder": 3,
+              "remind_text": "{title}: registration expires {date}"
+            },
+            {
+              "key": "insurance_company",
+              "label": "Insurance company",
+              "kind": "text"
+            },
+            {
+              "key": "insurance_renews_on",
+              "label": "Insurance renews",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "{title}: insurance renews {date}"
+            },
+            {
+              "key": "tire_size",
+              "label": "Tire size",
+              "kind": "text"
+            },
+            {
+              "key": "oil_type",
+              "label": "Oil type",
+              "kind": "text"
+            },
+            {
+              "key": "fault_codes",
+              "label": "Fault codes and notes",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -110,14 +283,48 @@
           "name": "Medication",
           "plural": "Meds",
           "fields": [
-            { "key": "dose", "label": "Dose", "kind": "text", "placeholder": "10 mg" },
-            { "key": "times", "label": "Times to take", "kind": "text", "placeholder": "8:00, 20:00" },
-            { "key": "per_day", "label": "Pills per day", "kind": "number" },
-            { "key": "pills_left", "label": "Pills left now", "kind": "number" },
-            { "key": "pharmacy", "label": "Pharmacy", "kind": "text" },
-            { "key": "pharmacy_phone", "label": "Pharmacy phone", "kind": "phone" },
-            { "key": "prescriber", "label": "Prescriber", "kind": "text" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "dose",
+              "label": "Dose",
+              "kind": "text",
+              "placeholder": "10 mg"
+            },
+            {
+              "key": "times",
+              "label": "Times to take",
+              "kind": "text",
+              "placeholder": "8:00, 20:00"
+            },
+            {
+              "key": "per_day",
+              "label": "Pills per day",
+              "kind": "number"
+            },
+            {
+              "key": "pills_left",
+              "label": "Pills left now",
+              "kind": "number"
+            },
+            {
+              "key": "pharmacy",
+              "label": "Pharmacy",
+              "kind": "text"
+            },
+            {
+              "key": "pharmacy_phone",
+              "label": "Pharmacy phone",
+              "kind": "phone"
+            },
+            {
+              "key": "prescriber",
+              "label": "Prescriber",
+              "kind": "text"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -125,10 +332,29 @@
           "name": "Appointment",
           "plural": "Appointments",
           "fields": [
-            { "key": "at", "label": "When", "kind": "datetime", "remind_hours": 24, "ladder": 3, "remind_text": "{title} tomorrow at {time}" },
-            { "key": "where", "label": "Where", "kind": "text" },
-            { "key": "phone", "label": "Phone", "kind": "phone" },
-            { "key": "bring", "label": "Bring or ask", "kind": "longtext" }
+            {
+              "key": "at",
+              "label": "When",
+              "kind": "datetime",
+              "remind_hours": 24,
+              "ladder": 3,
+              "remind_text": "{title} tomorrow at {time}"
+            },
+            {
+              "key": "where",
+              "label": "Where",
+              "kind": "text"
+            },
+            {
+              "key": "phone",
+              "label": "Phone",
+              "kind": "phone"
+            },
+            {
+              "key": "bring",
+              "label": "Bring or ask",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -136,12 +362,33 @@
           "name": "Provider",
           "plural": "Providers",
           "hint": "Doctors, dentist, eye doctor.",
-          "templates": ["annual_checkup", "dentist", "eye_exam"],
+          "templates": [
+            "annual_checkup",
+            "dentist",
+            "eye_exam"
+          ],
           "fields": [
-            { "key": "kind", "label": "Kind", "kind": "text", "placeholder": "Dentist" },
-            { "key": "phone", "label": "Phone", "kind": "phone" },
-            { "key": "portal", "label": "Patient portal", "kind": "url" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "kind",
+              "label": "Kind",
+              "kind": "text",
+              "placeholder": "Dentist"
+            },
+            {
+              "key": "phone",
+              "label": "Phone",
+              "kind": "phone"
+            },
+            {
+              "key": "portal",
+              "label": "Patient portal",
+              "kind": "url"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -156,16 +403,66 @@
           "name": "Person",
           "plural": "People",
           "fields": [
-            { "key": "relation", "label": "Who they are", "kind": "text", "placeholder": "Sister" },
-            { "key": "birthday", "label": "Birthday", "kind": "date", "yearly": true, "remind_days": 14, "remind_text": "{title}'s birthday is {date}. Gift ideas are saved.", "task_days": 10, "task_text": "Order gift for {title}" },
-            { "key": "anniversary", "label": "Anniversary", "kind": "date", "yearly": true, "remind_days": 7, "remind_text": "{title}: anniversary {date}" },
-            { "key": "phone", "label": "Phone", "kind": "phone" },
-            { "key": "email", "label": "Email", "kind": "email" },
-            { "key": "address", "label": "Address", "kind": "longtext" },
-            { "key": "contact_every_days", "label": "Check in every (days)", "kind": "number", "placeholder": "60" },
-            { "key": "last_contact_on", "label": "Last talked", "kind": "date" },
-            { "key": "gift_ideas", "label": "Gift ideas", "kind": "longtext" },
-            { "key": "sizes", "label": "Sizes and likes", "kind": "longtext" }
+            {
+              "key": "relation",
+              "label": "Who they are",
+              "kind": "text",
+              "placeholder": "Sister"
+            },
+            {
+              "key": "birthday",
+              "label": "Birthday",
+              "kind": "date",
+              "yearly": true,
+              "remind_days": 14,
+              "remind_text": "{title}'s birthday is {date}. Gift ideas are saved.",
+              "task_days": 10,
+              "task_text": "Order gift for {title}"
+            },
+            {
+              "key": "anniversary",
+              "label": "Anniversary",
+              "kind": "date",
+              "yearly": true,
+              "remind_days": 7,
+              "remind_text": "{title}: anniversary {date}"
+            },
+            {
+              "key": "phone",
+              "label": "Phone",
+              "kind": "phone"
+            },
+            {
+              "key": "email",
+              "label": "Email",
+              "kind": "email"
+            },
+            {
+              "key": "address",
+              "label": "Address",
+              "kind": "longtext"
+            },
+            {
+              "key": "contact_every_days",
+              "label": "Check in every (days)",
+              "kind": "number",
+              "placeholder": "60"
+            },
+            {
+              "key": "last_contact_on",
+              "label": "Last talked",
+              "kind": "date"
+            },
+            {
+              "key": "gift_ideas",
+              "label": "Gift ideas",
+              "kind": "longtext"
+            },
+            {
+              "key": "sizes",
+              "label": "Sizes and likes",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -181,11 +478,44 @@
           "plural": "IDs",
           "hint": "License, passport, REAL ID, military ID. Keep the numbers in the Vault.",
           "fields": [
-            { "key": "kind", "label": "Kind", "kind": "select", "options": ["Driver license", "Passport", "Passport card", "REAL ID", "Military ID", "Known Traveler", "Global Entry", "Other"] },
-            { "key": "holder", "label": "Whose", "kind": "text" },
-            { "key": "expires_on", "label": "Expires", "kind": "date", "remind_days": 270, "ladder": 3, "remind_text": "{title} expires {date}. Start the renewal." },
-            { "key": "where_kept", "label": "Where it's kept", "kind": "text" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "kind",
+              "label": "Kind",
+              "kind": "select",
+              "options": [
+                "Driver license",
+                "Passport",
+                "Passport card",
+                "REAL ID",
+                "Military ID",
+                "Known Traveler",
+                "Global Entry",
+                "Other"
+              ]
+            },
+            {
+              "key": "holder",
+              "label": "Whose",
+              "kind": "text"
+            },
+            {
+              "key": "expires_on",
+              "label": "Expires",
+              "kind": "date",
+              "remind_days": 270,
+              "ladder": 3,
+              "remind_text": "{title} expires {date}. Start the renewal."
+            },
+            {
+              "key": "where_kept",
+              "label": "Where it's kept",
+              "kind": "text"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -194,11 +524,33 @@
           "plural": "Policies",
           "hint": "Home, auto, life, health, renters.",
           "fields": [
-            { "key": "company", "label": "Company", "kind": "text" },
-            { "key": "phone", "label": "Claims phone", "kind": "phone" },
-            { "key": "premium_cents", "label": "Premium", "kind": "money" },
-            { "key": "renews_on", "label": "Renews", "kind": "date", "remind_days": 30, "remind_text": "{title} renews {date}. Shop around?" },
-            { "key": "notes", "label": "Coverage notes", "kind": "longtext" }
+            {
+              "key": "company",
+              "label": "Company",
+              "kind": "text"
+            },
+            {
+              "key": "phone",
+              "label": "Claims phone",
+              "kind": "phone"
+            },
+            {
+              "key": "premium_cents",
+              "label": "Premium",
+              "kind": "money"
+            },
+            {
+              "key": "renews_on",
+              "label": "Renews",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "{title} renews {date}. Shop around?"
+            },
+            {
+              "key": "notes",
+              "label": "Coverage notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -207,10 +559,28 @@
           "plural": "Records",
           "hint": "Titles, deeds, DD-214, birth certificate, tax returns, manuals.",
           "fields": [
-            { "key": "kind", "label": "Kind", "kind": "text" },
-            { "key": "where_kept", "label": "Where the paper is", "kind": "text" },
-            { "key": "expires_on", "label": "Expires (if it does)", "kind": "date", "remind_days": 60, "remind_text": "{title} expires {date}" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "kind",
+              "label": "Kind",
+              "kind": "text"
+            },
+            {
+              "key": "where_kept",
+              "label": "Where the paper is",
+              "kind": "text"
+            },
+            {
+              "key": "expires_on",
+              "label": "Expires (if it does)",
+              "kind": "date",
+              "remind_days": 60,
+              "remind_text": "{title} expires {date}"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -225,8 +595,16 @@
           "name": "Room",
           "plural": "Rooms",
           "fields": [
-            { "key": "rent_cents", "label": "Rent", "kind": "money" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "rent_cents",
+              "label": "Rent",
+              "kind": "money"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -234,15 +612,56 @@
           "name": "Tenant",
           "plural": "Tenants",
           "fields": [
-            { "key": "room", "label": "Room", "kind": "text" },
-            { "key": "phone", "label": "Phone", "kind": "phone" },
-            { "key": "email", "label": "Email", "kind": "email" },
-            { "key": "rent_cents", "label": "Rent", "kind": "money" },
-            { "key": "rent_day", "label": "Rent due day", "kind": "number", "placeholder": "1" },
-            { "key": "deposit_cents", "label": "Deposit held", "kind": "money" },
-            { "key": "lease_start", "label": "Lease start", "kind": "date" },
-            { "key": "lease_end", "label": "Lease end", "kind": "date", "remind_days": 45, "ladder": 3, "remind_text": "{title}'s lease ends {date}. Turnover checklist started.", "checklist": "turnover" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "room",
+              "label": "Room",
+              "kind": "text"
+            },
+            {
+              "key": "phone",
+              "label": "Phone",
+              "kind": "phone"
+            },
+            {
+              "key": "email",
+              "label": "Email",
+              "kind": "email"
+            },
+            {
+              "key": "rent_cents",
+              "label": "Rent",
+              "kind": "money"
+            },
+            {
+              "key": "rent_day",
+              "label": "Rent due day",
+              "kind": "number",
+              "placeholder": "1"
+            },
+            {
+              "key": "deposit_cents",
+              "label": "Deposit held",
+              "kind": "money"
+            },
+            {
+              "key": "lease_start",
+              "label": "Lease start",
+              "kind": "date"
+            },
+            {
+              "key": "lease_end",
+              "label": "Lease end",
+              "kind": "date",
+              "remind_days": 45,
+              "ladder": 3,
+              "remind_text": "{title}'s lease ends {date}. Turnover checklist started.",
+              "checklist": "turnover"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -257,15 +676,59 @@
           "name": "Receipt",
           "plural": "Receipts",
           "fields": [
-            { "key": "store", "label": "Store", "kind": "text" },
-            { "key": "bought_on", "label": "Bought on", "kind": "date" },
-            { "key": "price_cents", "label": "Price", "kind": "money" },
-            { "key": "return_days", "label": "Return window (days)", "kind": "number", "placeholder": "30" },
-            { "key": "return_by", "label": "Return by", "kind": "date", "remind_days": 3, "remind_text": "Last days to return {title} ({date})", "derived": true },
-            { "key": "warranty_months", "label": "Warranty (months)", "kind": "number", "placeholder": "12" },
-            { "key": "warranty_ends_on", "label": "Warranty ends", "kind": "date", "remind_days": 30, "remind_text": "{title}: warranty ends {date}", "derived": true },
-            { "key": "order_number", "label": "Order number", "kind": "text" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "store",
+              "label": "Store",
+              "kind": "text"
+            },
+            {
+              "key": "bought_on",
+              "label": "Bought on",
+              "kind": "date"
+            },
+            {
+              "key": "price_cents",
+              "label": "Price",
+              "kind": "money"
+            },
+            {
+              "key": "return_days",
+              "label": "Return window (days)",
+              "kind": "number",
+              "placeholder": "30"
+            },
+            {
+              "key": "return_by",
+              "label": "Return by",
+              "kind": "date",
+              "remind_days": 3,
+              "remind_text": "Last days to return {title} ({date})",
+              "derived": true
+            },
+            {
+              "key": "warranty_months",
+              "label": "Warranty (months)",
+              "kind": "number",
+              "placeholder": "12"
+            },
+            {
+              "key": "warranty_ends_on",
+              "label": "Warranty ends",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "{title}: warranty ends {date}",
+              "derived": true
+            },
+            {
+              "key": "order_number",
+              "label": "Order number",
+              "kind": "text"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -280,10 +743,34 @@
           "name": "Kit item",
           "plural": "Kit",
           "fields": [
-            { "key": "kit", "label": "Which kit", "kind": "select", "options": ["Home", "Car", "Go bag", "Cabin"] },
-            { "key": "qty", "label": "How many", "kind": "number" },
-            { "key": "where_kept", "label": "Where", "kind": "text" },
-            { "key": "expires_on", "label": "Expires", "kind": "date", "remind_days": 30, "remind_text": "{title} in the kit expires {date}" }
+            {
+              "key": "kit",
+              "label": "Which kit",
+              "kind": "select",
+              "options": [
+                "Home",
+                "Car",
+                "Go bag",
+                "Cabin"
+              ]
+            },
+            {
+              "key": "qty",
+              "label": "How many",
+              "kind": "number"
+            },
+            {
+              "key": "where_kept",
+              "label": "Where",
+              "kind": "text"
+            },
+            {
+              "key": "expires_on",
+              "label": "Expires",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "{title} in the kit expires {date}"
+            }
           ]
         },
         {
@@ -292,13 +779,40 @@
           "plural": "Equipment",
           "hint": "Generator, detectors, extinguishers, heaters.",
           "meter": "hours",
-          "templates": ["generator_test", "detector_test", "detector_replace", "extinguisher_check"],
+          "templates": [
+            "generator_test",
+            "detector_test",
+            "detector_replace",
+            "extinguisher_check"
+          ],
           "fields": [
-            { "key": "where_kept", "label": "Where", "kind": "text" },
-            { "key": "installed_on", "label": "Installed or bought", "kind": "date" },
-            { "key": "replace_on", "label": "Replace by", "kind": "date", "remind_days": 30, "remind_text": "Replace {title} by {date}" },
-            { "key": "fuel", "label": "Fuel or battery", "kind": "text" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "where_kept",
+              "label": "Where",
+              "kind": "text"
+            },
+            {
+              "key": "installed_on",
+              "label": "Installed or bought",
+              "kind": "date"
+            },
+            {
+              "key": "replace_on",
+              "label": "Replace by",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "Replace {title} by {date}"
+            },
+            {
+              "key": "fuel",
+              "label": "Fuel or battery",
+              "kind": "text"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -306,7 +820,13 @@
           "name": "Plan",
           "plural": "Plans",
           "hint": "Outage plan, meeting spot, shutoff locations.",
-          "fields": [{ "key": "steps", "label": "Steps", "kind": "longtext" }]
+          "fields": [
+            {
+              "key": "steps",
+              "label": "Steps",
+              "kind": "longtext"
+            }
+          ]
         }
       ]
     },
@@ -320,11 +840,34 @@
           "name": "Certification",
           "plural": "Certs",
           "fields": [
-            { "key": "issuer", "label": "Issued by", "kind": "text" },
-            { "key": "earned_on", "label": "Earned", "kind": "date" },
-            { "key": "expires_on", "label": "Expires or recert", "kind": "date", "remind_days": 90, "ladder": 3, "remind_text": "{title} needs recert by {date}" },
-            { "key": "ce_needed", "label": "CE hours needed", "kind": "number" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "issuer",
+              "label": "Issued by",
+              "kind": "text"
+            },
+            {
+              "key": "earned_on",
+              "label": "Earned",
+              "kind": "date"
+            },
+            {
+              "key": "expires_on",
+              "label": "Expires or recert",
+              "kind": "date",
+              "remind_days": 90,
+              "ladder": 3,
+              "remind_text": "{title} needs recert by {date}"
+            },
+            {
+              "key": "ce_needed",
+              "label": "CE hours needed",
+              "kind": "number"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -332,10 +875,28 @@
           "name": "Course",
           "plural": "Courses",
           "fields": [
-            { "key": "provider", "label": "Where", "kind": "text" },
-            { "key": "url", "label": "Link", "kind": "url" },
-            { "key": "test_on", "label": "Test date", "kind": "date", "remind_days": 14, "remind_text": "{title} test on {date}" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "provider",
+              "label": "Where",
+              "kind": "text"
+            },
+            {
+              "key": "url",
+              "label": "Link",
+              "kind": "url"
+            },
+            {
+              "key": "test_on",
+              "label": "Test date",
+              "kind": "date",
+              "remind_days": 14,
+              "remind_text": "{title} test on {date}"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -344,28 +905,71 @@
           "plural": "Skills",
           "hint": "Languages and skills you practice. Log study time on each.",
           "fields": [
-            { "key": "goal_minutes_week", "label": "Goal minutes a week", "kind": "number" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "goal_minutes_week",
+              "label": "Goal minutes a week",
+              "kind": "number"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         }
       ]
     },
     {
       "id": "meals",
-      "name": "Meals",
-      "blurb": "Pantry, shopping list, recipes, meal plan.",
+      "name": "Groceries and meals",
+      "blurb": "Grocery list, pantry, recipes, meal plan.",
       "types": [
         {
           "id": "pantry",
           "name": "Pantry item",
           "plural": "Pantry",
           "fields": [
-            { "key": "qty", "label": "How many", "kind": "number" },
-            { "key": "low_at", "label": "Add to list at", "kind": "number", "placeholder": "1" },
-            { "key": "unit", "label": "Unit", "kind": "text", "placeholder": "cans" },
-            { "key": "where_kept", "label": "Where", "kind": "select", "options": ["Pantry", "Fridge", "Freezer", "Garage", "Other"] },
-            { "key": "store", "label": "Store", "kind": "text" },
-            { "key": "expires_on", "label": "Use by", "kind": "date", "remind_days": 3, "remind_text": "Use {title} by {date}" }
+            {
+              "key": "qty",
+              "label": "How many",
+              "kind": "number"
+            },
+            {
+              "key": "low_at",
+              "label": "Add to list at",
+              "kind": "number",
+              "placeholder": "1"
+            },
+            {
+              "key": "unit",
+              "label": "Unit",
+              "kind": "text",
+              "placeholder": "cans"
+            },
+            {
+              "key": "where_kept",
+              "label": "Where",
+              "kind": "select",
+              "options": [
+                "Pantry",
+                "Fridge",
+                "Freezer",
+                "Garage",
+                "Other"
+              ]
+            },
+            {
+              "key": "store",
+              "label": "Store",
+              "kind": "text"
+            },
+            {
+              "key": "expires_on",
+              "label": "Use by",
+              "kind": "date",
+              "remind_days": 3,
+              "remind_text": "Use {title} by {date}"
+            }
           ]
         },
         {
@@ -373,10 +977,181 @@
           "name": "Recipe",
           "plural": "Recipes",
           "fields": [
-            { "key": "ingredients", "label": "Ingredients (one per line)", "kind": "longtext" },
-            { "key": "steps", "label": "Steps", "kind": "longtext" },
-            { "key": "minutes", "label": "Minutes", "kind": "number" },
-            { "key": "url", "label": "Link", "kind": "url" }
+            {
+              "key": "ingredients",
+              "label": "Ingredients (one per line)",
+              "kind": "longtext"
+            },
+            {
+              "key": "steps",
+              "label": "Steps",
+              "kind": "longtext"
+            },
+            {
+              "key": "minutes",
+              "label": "Minutes",
+              "kind": "number"
+            },
+            {
+              "key": "url",
+              "label": "Link",
+              "kind": "url"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pets",
+      "name": "Pets",
+      "blurb": "Vet visits, shots, meds, food, grooming.",
+      "types": [
+        {
+          "id": "pet",
+          "name": "Pet",
+          "plural": "Pets",
+          "templates": [
+            "pet_flea_tick",
+            "pet_heartworm",
+            "pet_nails",
+            "pet_bath",
+            "pet_teeth",
+            "pet_litter",
+            "pet_tank",
+            "pet_food_reorder"
+          ],
+          "fields": [
+            {
+              "key": "species",
+              "label": "Kind",
+              "kind": "select",
+              "options": [
+                "Dog",
+                "Cat",
+                "Bird",
+                "Fish",
+                "Reptile",
+                "Small animal",
+                "Other"
+              ]
+            },
+            {
+              "key": "breed",
+              "label": "Breed",
+              "kind": "text"
+            },
+            {
+              "key": "birthday",
+              "label": "Birthday",
+              "kind": "date",
+              "yearly": true,
+              "remind_days": 3,
+              "remind_text": "{title}'s birthday is {date}"
+            },
+            {
+              "key": "weight",
+              "label": "Weight (lb)",
+              "kind": "number"
+            },
+            {
+              "key": "vet",
+              "label": "Vet",
+              "kind": "text"
+            },
+            {
+              "key": "vet_phone",
+              "label": "Vet phone",
+              "kind": "phone"
+            },
+            {
+              "key": "checkup_due_on",
+              "label": "Next checkup",
+              "kind": "date",
+              "remind_days": 14,
+              "remind_text": "{title}: vet checkup due {date}. Book it."
+            },
+            {
+              "key": "rabies_due_on",
+              "label": "Rabies shot due",
+              "kind": "date",
+              "remind_days": 30,
+              "ladder": 3,
+              "remind_text": "{title}: rabies shot due {date}"
+            },
+            {
+              "key": "vaccines_due_on",
+              "label": "Other shots due",
+              "kind": "date",
+              "remind_days": 21,
+              "remind_text": "{title}: shots due {date}"
+            },
+            {
+              "key": "license_expires_on",
+              "label": "Pet license expires",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "{title}: pet license expires {date}"
+            },
+            {
+              "key": "meds",
+              "label": "Meds and dose",
+              "kind": "longtext"
+            },
+            {
+              "key": "food",
+              "label": "Food and amount",
+              "kind": "text",
+              "placeholder": "1 cup twice a day"
+            },
+            {
+              "key": "microchip",
+              "label": "Microchip company",
+              "kind": "text"
+            },
+            {
+              "key": "insurance",
+              "label": "Pet insurance",
+              "kind": "text"
+            },
+            {
+              "key": "sitter",
+              "label": "Sitter or boarding",
+              "kind": "text"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
+          ]
+        },
+        {
+          "id": "vet_visit",
+          "name": "Vet visit",
+          "plural": "Vet visits",
+          "fields": [
+            {
+              "key": "pet",
+              "label": "Pet",
+              "kind": "text"
+            },
+            {
+              "key": "at",
+              "label": "When",
+              "kind": "datetime",
+              "remind_hours": 24,
+              "remind_text": "Vet visit: {title} ({time} tomorrow)"
+            },
+            {
+              "key": "cost_cents",
+              "label": "Cost",
+              "kind": "money"
+            },
+            {
+              "key": "notes",
+              "label": "What the vet said",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -391,10 +1166,29 @@
           "name": "Domain",
           "plural": "Domains",
           "fields": [
-            { "key": "registrar", "label": "Registrar", "kind": "text" },
-            { "key": "renews_on", "label": "Renews", "kind": "date", "remind_days": 30, "ladder": 3, "remind_text": "{title} renews {date}" },
-            { "key": "auto_renew", "label": "Auto-renew on", "kind": "bool" },
-            { "key": "notes", "label": "DNS and notes", "kind": "longtext" }
+            {
+              "key": "registrar",
+              "label": "Registrar",
+              "kind": "text"
+            },
+            {
+              "key": "renews_on",
+              "label": "Renews",
+              "kind": "date",
+              "remind_days": 30,
+              "ladder": 3,
+              "remind_text": "{title} renews {date}"
+            },
+            {
+              "key": "auto_renew",
+              "label": "Auto-renew on",
+              "kind": "bool"
+            },
+            {
+              "key": "notes",
+              "label": "DNS and notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -403,22 +1197,135 @@
           "plural": "Licenses",
           "hint": "Software and app licenses.",
           "fields": [
-            { "key": "vendor", "label": "Vendor", "kind": "text" },
-            { "key": "cost_cents", "label": "Cost", "kind": "money" },
-            { "key": "renews_on", "label": "Renews", "kind": "date", "remind_days": 14, "remind_text": "{title} license renews {date}" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "vendor",
+              "label": "Vendor",
+              "kind": "text"
+            },
+            {
+              "key": "cost_cents",
+              "label": "Cost",
+              "kind": "money"
+            },
+            {
+              "key": "renews_on",
+              "label": "Renews",
+              "kind": "date",
+              "remind_days": 14,
+              "remind_text": "{title} license renews {date}"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
           "id": "device",
           "name": "Device",
           "plural": "Devices",
-          "templates": ["device_updates", "photo_backup", "clean_devices"],
+          "templates": [
+            "device_updates",
+            "photo_backup",
+            "clean_devices"
+          ],
           "fields": [
-            { "key": "kind", "label": "Kind", "kind": "text", "placeholder": "Laptop" },
-            { "key": "bought_on", "label": "Bought", "kind": "date" },
-            { "key": "warranty_ends_on", "label": "Warranty ends", "kind": "date", "remind_days": 30, "remind_text": "{title}: warranty ends {date}" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "kind",
+              "label": "Kind",
+              "kind": "text",
+              "placeholder": "Laptop"
+            },
+            {
+              "key": "bought_on",
+              "label": "Bought",
+              "kind": "date"
+            },
+            {
+              "key": "warranty_ends_on",
+              "label": "Warranty ends",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "{title}: warranty ends {date}"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "name": "Accounts",
+      "blurb": "Every online account, its login, 2FA, and recovery info. Passwords live in the Vault.",
+      "private": true,
+      "types": [
+        {
+          "id": "account",
+          "name": "Account",
+          "plural": "Accounts",
+          "hint": "Import from Google or Firefox in the Vault, or add one by hand.",
+          "fields": [
+            {
+              "key": "url",
+              "label": "Website",
+              "kind": "url"
+            },
+            {
+              "key": "email_used",
+              "label": "Email it uses",
+              "kind": "email"
+            },
+            {
+              "key": "importance",
+              "label": "How important",
+              "kind": "select",
+              "options": [
+                "Critical",
+                "High",
+                "Normal",
+                "Low"
+              ]
+            },
+            {
+              "key": "twofa",
+              "label": "2FA",
+              "kind": "select",
+              "options": [
+                "On",
+                "Off",
+                "Not sure"
+              ]
+            },
+            {
+              "key": "recovery_email",
+              "label": "Recovery email",
+              "kind": "email"
+            },
+            {
+              "key": "recovery_phone",
+              "label": "Recovery phone",
+              "kind": "phone"
+            },
+            {
+              "key": "last_used_on",
+              "label": "Last used",
+              "kind": "date"
+            },
+            {
+              "key": "password_changed_on",
+              "label": "Password changed",
+              "kind": "date"
+            },
+            {
+              "key": "notes",
+              "label": "Notes (no passwords here)",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -433,9 +1340,27 @@
           "name": "Entry",
           "plural": "Entries",
           "fields": [
-            { "key": "kind", "label": "Kind", "kind": "select", "options": ["Note", "Idea", "Log", "Win"] },
-            { "key": "on", "label": "Date", "kind": "date" },
-            { "key": "body", "label": "Text", "kind": "longtext" }
+            {
+              "key": "kind",
+              "label": "Kind",
+              "kind": "select",
+              "options": [
+                "Note",
+                "Idea",
+                "Log",
+                "Win"
+              ]
+            },
+            {
+              "key": "on",
+              "label": "Date",
+              "kind": "date"
+            },
+            {
+              "key": "body",
+              "label": "Text",
+              "kind": "longtext"
+            }
           ]
         }
       ]
@@ -450,9 +1375,23 @@
           "name": "Goal",
           "plural": "Goals",
           "fields": [
-            { "key": "why", "label": "Why it matters", "kind": "longtext" },
-            { "key": "target_on", "label": "Target date", "kind": "date", "remind_days": 30, "remind_text": "{title}: target date {date}" },
-            { "key": "weekly_target", "label": "This week's target", "kind": "text" }
+            {
+              "key": "why",
+              "label": "Why it matters",
+              "kind": "longtext"
+            },
+            {
+              "key": "target_on",
+              "label": "Target date",
+              "kind": "date",
+              "remind_days": 30,
+              "remind_text": "{title}: target date {date}"
+            },
+            {
+              "key": "weekly_target",
+              "label": "This week's target",
+              "kind": "text"
+            }
           ]
         },
         {
@@ -460,9 +1399,28 @@
           "name": "Habit",
           "plural": "Habits",
           "fields": [
-            { "key": "days", "label": "Days", "kind": "select", "options": ["Every day", "Weekdays", "Weekends", "3 times a week"] },
-            { "key": "goal", "label": "For goal", "kind": "text" },
-            { "key": "remind_at", "label": "Remind at", "kind": "text", "placeholder": "20:00" }
+            {
+              "key": "days",
+              "label": "Days",
+              "kind": "select",
+              "options": [
+                "Every day",
+                "Weekdays",
+                "Weekends",
+                "3 times a week"
+              ]
+            },
+            {
+              "key": "goal",
+              "label": "For goal",
+              "kind": "text"
+            },
+            {
+              "key": "remind_at",
+              "label": "Remind at",
+              "kind": "text",
+              "placeholder": "20:00"
+            }
           ]
         }
       ]
@@ -477,11 +1435,34 @@
           "name": "Trip",
           "plural": "Trips",
           "fields": [
-            { "key": "where", "label": "Where", "kind": "text" },
-            { "key": "starts_on", "label": "Leave", "kind": "date", "remind_days": 7, "remind_text": "{title} starts {date}. Time to pack.", "checklist": "packing" },
-            { "key": "ends_on", "label": "Back", "kind": "date" },
-            { "key": "away_mode", "label": "Pause chores, gym and home reminders while away", "kind": "bool" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "where",
+              "label": "Where",
+              "kind": "text"
+            },
+            {
+              "key": "starts_on",
+              "label": "Leave",
+              "kind": "date",
+              "remind_days": 7,
+              "remind_text": "{title} starts {date}. Time to pack.",
+              "checklist": "packing"
+            },
+            {
+              "key": "ends_on",
+              "label": "Back",
+              "kind": "date"
+            },
+            {
+              "key": "away_mode",
+              "label": "Pause chores, gym and home reminders while away",
+              "kind": "bool"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -490,11 +1471,40 @@
           "plural": "Bookings",
           "hint": "Flights, hotels, cars.",
           "fields": [
-            { "key": "trip", "label": "Trip", "kind": "text" },
-            { "key": "kind", "label": "Kind", "kind": "select", "options": ["Flight", "Hotel", "Car", "Other"] },
-            { "key": "at", "label": "Departs or check-in", "kind": "datetime", "remind_hours": 24, "ladder": 3, "remind_text": "Check in for {title} ({time} tomorrow)" },
-            { "key": "confirmation", "label": "Confirmation code", "kind": "text" },
-            { "key": "notes", "label": "Notes", "kind": "longtext" }
+            {
+              "key": "trip",
+              "label": "Trip",
+              "kind": "text"
+            },
+            {
+              "key": "kind",
+              "label": "Kind",
+              "kind": "select",
+              "options": [
+                "Flight",
+                "Hotel",
+                "Car",
+                "Other"
+              ]
+            },
+            {
+              "key": "at",
+              "label": "Departs or check-in",
+              "kind": "datetime",
+              "remind_hours": 24,
+              "ladder": 3,
+              "remind_text": "Check in for {title} ({time} tomorrow)"
+            },
+            {
+              "key": "confirmation",
+              "label": "Confirmation code",
+              "kind": "text"
+            },
+            {
+              "key": "notes",
+              "label": "Notes",
+              "kind": "longtext"
+            }
           ]
         },
         {
@@ -502,11 +1512,35 @@
           "name": "Rewards program",
           "plural": "Rewards",
           "fields": [
-            { "key": "program", "label": "Program", "kind": "text", "placeholder": "Alaska Mileage Plan" },
-            { "key": "member_number", "label": "Member number", "kind": "text", "copy": true },
-            { "key": "points", "label": "Points", "kind": "number" },
-            { "key": "points_as_of", "label": "Points as of", "kind": "date" },
-            { "key": "expires_on", "label": "Points expire", "kind": "date", "remind_days": 60, "remind_text": "{title} points expire {date}" }
+            {
+              "key": "program",
+              "label": "Program",
+              "kind": "text",
+              "placeholder": "Alaska Mileage Plan"
+            },
+            {
+              "key": "member_number",
+              "label": "Member number",
+              "kind": "text",
+              "copy": true
+            },
+            {
+              "key": "points",
+              "label": "Points",
+              "kind": "number"
+            },
+            {
+              "key": "points_as_of",
+              "label": "Points as of",
+              "kind": "date"
+            },
+            {
+              "key": "expires_on",
+              "label": "Points expire",
+              "kind": "date",
+              "remind_days": 60,
+              "remind_text": "{title} points expire {date}"
+            }
           ]
         },
         {
@@ -515,77 +1549,643 @@
           "plural": "Card perks",
           "hint": "Annual fees and use-it-or-lose-it credits.",
           "fields": [
-            { "key": "card", "label": "Card", "kind": "text" },
-            { "key": "fee_cents", "label": "Annual fee", "kind": "money" },
-            { "key": "fee_on", "label": "Fee posts", "kind": "date", "yearly": true, "remind_days": 30, "remind_text": "{title}: annual fee posts {date}. Keep the card?" },
-            { "key": "resets_on", "label": "Credit resets", "kind": "date", "yearly": true, "remind_days": 21, "remind_text": "{title}: use the credit before {date}" }
+            {
+              "key": "card",
+              "label": "Card",
+              "kind": "text"
+            },
+            {
+              "key": "fee_cents",
+              "label": "Annual fee",
+              "kind": "money"
+            },
+            {
+              "key": "fee_on",
+              "label": "Fee posts",
+              "kind": "date",
+              "yearly": true,
+              "remind_days": 30,
+              "remind_text": "{title}: annual fee posts {date}. Keep the card?"
+            },
+            {
+              "key": "resets_on",
+              "label": "Credit resets",
+              "kind": "date",
+              "yearly": true,
+              "remind_days": 21,
+              "remind_text": "{title}: use the credit before {date}"
+            }
           ]
         }
       ]
     }
   ],
   "templates": [
-    { "id": "furnace_filter", "group": "Home", "module": "home", "title": "Change furnace filter", "every_days": 90, "est_minutes": 10 },
-    { "id": "dryer_vent", "group": "Home", "module": "home", "title": "Clean dryer vent", "every_days": 365, "est_minutes": 45 },
-    { "id": "fridge_coils", "group": "Home", "module": "home", "title": "Vacuum fridge coils", "every_days": 365, "est_minutes": 20, "ladder": 1 },
-    { "id": "water_heater_flush", "group": "Home", "module": "home", "title": "Flush water heater", "every_days": 365, "est_minutes": 60 },
-    { "id": "dishwasher_filter", "group": "Home", "module": "home", "title": "Clean dishwasher filter", "every_days": 30, "est_minutes": 10, "ladder": 1 },
-    { "id": "range_hood_filter", "group": "Home", "module": "home", "title": "Clean range hood filter", "every_days": 91, "est_minutes": 15, "ladder": 1 },
-    { "id": "disposal_clean", "group": "Home", "module": "home", "title": "Clean garbage disposal", "every_days": 30, "est_minutes": 5, "ladder": 1 },
-    { "id": "gutter_check", "group": "Home", "module": "home", "title": "Check gutters", "month": 9, "day": 20, "est_minutes": 45 },
-    { "id": "heat_tape", "group": "Home", "module": "home", "title": "Test heat tape before the first freeze", "month": 9, "day": 25, "est_minutes": 20 },
-
-    { "id": "studs_on", "group": "Alaska seasonal", "module": "vehicles", "title": "Studded tires are allowed again. Swap when ready.", "month": 9, "day": 15, "confirm_yearly": true, "source": "Alaska regulation 13 AAC 04.010: studs allowed Sept 15 to May 1 north of 60 degrees N. The state can change dates, so check the DMV each year." },
-    { "id": "studs_off", "group": "Alaska seasonal", "module": "vehicles", "title": "Studded tires must come off by May 1", "month": 5, "day": 1, "lead_days": 10, "ladder": 3, "confirm_yearly": true, "source": "Alaska regulation 13 AAC 04.010: studs allowed Sept 15 to May 1 north of 60 degrees N. The state can change dates, so check the DMV each year." },
-    { "id": "block_heater", "group": "Alaska seasonal", "module": "vehicles", "title": "Check block heater and cord", "month": 9, "day": 20, "est_minutes": 15 },
-    { "id": "hose_shutoff", "group": "Alaska seasonal", "module": "home", "title": "Drain hoses and shut off outdoor spigots", "month": 9, "day": 25, "est_minutes": 20 },
-    { "id": "roof_snow", "group": "Alaska seasonal", "module": "home", "title": "Check roof snow load", "month": 1, "day": 15, "est_minutes": 20, "note": "A weather trigger after heavy snow comes in a later update." },
-    { "id": "pfd_open", "group": "Alaska seasonal", "module": "documents", "title": "PFD applications are open (Jan 1 to Mar 31)", "month": 1, "day": 2, "confirm_yearly": true, "source": "Alaska Permanent Fund Dividend Division, pfd.alaska.gov. Check the dates each year." },
-    { "id": "pfd_close", "group": "Alaska seasonal", "module": "documents", "title": "PFD application closes Mar 31", "month": 3, "day": 31, "lead_days": 10, "ladder": 3, "confirm_yearly": true, "source": "Alaska Permanent Fund Dividend Division, pfd.alaska.gov. Check the dates each year." },
-
-    { "id": "oil_change", "group": "Vehicle", "module": "vehicles", "title": "Oil change", "every_meter": 5000, "meter_unit": "mi", "every_days": 182, "needs_type": "vehicle", "est_minutes": 60 },
-    { "id": "tire_rotation", "group": "Vehicle", "module": "vehicles", "title": "Rotate tires", "every_meter": 6000, "meter_unit": "mi", "every_days": 182, "needs_type": "vehicle", "est_minutes": 45 },
-    { "id": "cabin_filter", "group": "Vehicle", "module": "vehicles", "title": "Replace cabin air filter", "every_meter": 15000, "meter_unit": "mi", "every_days": 365, "needs_type": "vehicle", "est_minutes": 15 },
-    { "id": "engine_air_filter", "group": "Vehicle", "module": "vehicles", "title": "Replace engine air filter", "every_meter": 15000, "meter_unit": "mi", "every_days": 365, "needs_type": "vehicle", "est_minutes": 15 },
-    { "id": "wipers", "group": "Vehicle", "module": "vehicles", "title": "New wiper blades", "month": 9, "day": 15, "needs_type": "vehicle", "est_minutes": 10 },
-    { "id": "battery_test", "group": "Vehicle", "module": "vehicles", "title": "Test the battery before winter", "month": 10, "day": 1, "needs_type": "vehicle", "est_minutes": 20 },
-    { "id": "coolant_check", "group": "Vehicle", "module": "vehicles", "title": "Check coolant", "every_days": 182, "needs_type": "vehicle", "est_minutes": 10 },
-
-    { "id": "detector_test", "group": "Safety", "module": "preparedness", "title": "Test smoke and CO detectors", "every_days": 30, "est_minutes": 10 },
-    { "id": "detector_replace", "group": "Safety", "module": "preparedness", "title": "Replace smoke and CO detectors", "every_days": 3650, "est_minutes": 30 },
-    { "id": "extinguisher_check", "group": "Safety", "module": "preparedness", "title": "Check fire extinguishers", "every_days": 365, "est_minutes": 10 },
-    { "id": "first_aid", "group": "Safety", "module": "preparedness", "title": "Restock first aid kit", "every_days": 182, "est_minutes": 15 },
-    { "id": "generator_test", "group": "Safety", "module": "preparedness", "title": "Run the generator test", "every_days": 30, "est_minutes": 20 },
-    { "id": "water_rotate", "group": "Safety", "module": "preparedness", "title": "Rotate stored water", "every_days": 182, "est_minutes": 20 },
-
-    { "id": "insurance_shop", "group": "Money", "module": "documents", "title": "Shop insurance rates", "every_days": 365, "est_minutes": 60 },
-    { "id": "credit_report", "group": "Money", "module": "documents", "title": "Check a credit report (rotate Equifax, Experian, TransUnion)", "every_days": 122, "est_minutes": 15, "note": "Free at annualcreditreport.com." },
-    { "id": "sub_audit", "group": "Money", "module": "digital", "title": "Audit subscriptions", "every_days": 91, "est_minutes": 20 },
-    { "id": "est_taxes", "group": "Money", "module": "rentals", "title": "Quarterly estimated taxes on rental income", "dates": [[1, 15], [4, 15], [6, 15], [9, 15]], "lead_days": 7, "ladder": 3, "confirm_yearly": true, "source": "IRS Form 1040-ES due dates. They move when a date falls on a weekend or holiday." },
-
-    { "id": "dentist", "group": "Life admin", "module": "health", "title": "Dentist cleaning", "every_days": 182, "lead_days": 21, "note": "Book ahead." },
-    { "id": "eye_exam", "group": "Life admin", "module": "health", "title": "Eye exam", "every_days": 365, "lead_days": 21 },
-    { "id": "annual_checkup", "group": "Life admin", "module": "health", "title": "Annual checkup", "every_days": 365, "lead_days": 21 },
-    { "id": "photo_backup", "group": "Life admin", "module": "digital", "title": "Back up photos", "every_days": 30, "est_minutes": 15 },
-
-    { "id": "mattress", "group": "Odd but useful", "module": "home", "title": "Rotate the mattress", "every_days": 91, "est_minutes": 10, "ladder": 1 },
-    { "id": "toothbrush", "group": "Odd but useful", "module": "health", "title": "New toothbrush", "every_days": 91, "ladder": 1 },
-    { "id": "sink_leaks", "group": "Odd but useful", "module": "home", "title": "Check under sinks for leaks", "every_days": 91, "est_minutes": 10, "ladder": 1 },
-    { "id": "sump_pump", "group": "Odd but useful", "module": "home", "title": "Test the sump pump", "month": 4, "day": 15, "est_minutes": 10 },
-    { "id": "clean_devices", "group": "Odd but useful", "module": "digital", "title": "Clean phone and keyboard", "every_days": 30, "est_minutes": 5, "ladder": 1 },
-
-    { "id": "device_updates", "group": "Digital", "module": "digital", "title": "Check device updates", "every_days": 30, "est_minutes": 15 },
-    { "id": "backup_check", "group": "Digital", "module": "digital", "title": "Check that backups work", "every_days": 30, "est_minutes": 10 },
-    { "id": "security_review", "group": "Digital", "module": "digital", "title": "Security review: 2FA, recovery info, old accounts", "every_days": 91, "est_minutes": 30 }
+    {
+      "id": "furnace_filter",
+      "group": "Home",
+      "module": "home",
+      "title": "Change furnace filter",
+      "every_days": 90,
+      "est_minutes": 10
+    },
+    {
+      "id": "dryer_vent",
+      "group": "Home",
+      "module": "home",
+      "title": "Clean dryer vent",
+      "every_days": 365,
+      "est_minutes": 45
+    },
+    {
+      "id": "fridge_coils",
+      "group": "Home",
+      "module": "home",
+      "title": "Vacuum fridge coils",
+      "every_days": 365,
+      "est_minutes": 20,
+      "ladder": 1
+    },
+    {
+      "id": "water_heater_flush",
+      "group": "Home",
+      "module": "home",
+      "title": "Flush water heater",
+      "every_days": 365,
+      "est_minutes": 60
+    },
+    {
+      "id": "dishwasher_filter",
+      "group": "Home",
+      "module": "home",
+      "title": "Clean dishwasher filter",
+      "every_days": 30,
+      "est_minutes": 10,
+      "ladder": 1
+    },
+    {
+      "id": "range_hood_filter",
+      "group": "Home",
+      "module": "home",
+      "title": "Clean range hood filter",
+      "every_days": 91,
+      "est_minutes": 15,
+      "ladder": 1
+    },
+    {
+      "id": "disposal_clean",
+      "group": "Home",
+      "module": "home",
+      "title": "Clean garbage disposal",
+      "every_days": 30,
+      "est_minutes": 5,
+      "ladder": 1
+    },
+    {
+      "id": "gutter_check",
+      "group": "Home",
+      "module": "home",
+      "title": "Check gutters",
+      "month": 9,
+      "day": 20,
+      "est_minutes": 45
+    },
+    {
+      "id": "heat_tape",
+      "group": "Home",
+      "module": "home",
+      "title": "Test heat tape before the first freeze",
+      "month": 9,
+      "day": 25,
+      "est_minutes": 20
+    },
+    {
+      "id": "studs_on",
+      "group": "Alaska seasonal",
+      "module": "vehicles",
+      "title": "Studded tires are allowed again. Swap when ready.",
+      "month": 9,
+      "day": 15,
+      "confirm_yearly": true,
+      "source": "Alaska regulation 13 AAC 04.010: studs allowed Sept 15 to May 1 north of 60 degrees N. The state can change dates, so check the DMV each year."
+    },
+    {
+      "id": "studs_off",
+      "group": "Alaska seasonal",
+      "module": "vehicles",
+      "title": "Studded tires must come off by May 1",
+      "month": 5,
+      "day": 1,
+      "lead_days": 10,
+      "ladder": 3,
+      "confirm_yearly": true,
+      "source": "Alaska regulation 13 AAC 04.010: studs allowed Sept 15 to May 1 north of 60 degrees N. The state can change dates, so check the DMV each year."
+    },
+    {
+      "id": "block_heater",
+      "group": "Alaska seasonal",
+      "module": "vehicles",
+      "title": "Check block heater and cord",
+      "month": 9,
+      "day": 20,
+      "est_minutes": 15
+    },
+    {
+      "id": "hose_shutoff",
+      "group": "Alaska seasonal",
+      "module": "home",
+      "title": "Drain hoses and shut off outdoor spigots",
+      "month": 9,
+      "day": 25,
+      "est_minutes": 20
+    },
+    {
+      "id": "roof_snow",
+      "group": "Alaska seasonal",
+      "module": "home",
+      "title": "Check roof snow load",
+      "month": 1,
+      "day": 15,
+      "est_minutes": 20,
+      "note": "A weather trigger after heavy snow comes in a later update."
+    },
+    {
+      "id": "pfd_open",
+      "group": "Alaska seasonal",
+      "module": "documents",
+      "title": "PFD applications are open (Jan 1 to Mar 31)",
+      "month": 1,
+      "day": 2,
+      "confirm_yearly": true,
+      "source": "Alaska Permanent Fund Dividend Division, pfd.alaska.gov. Check the dates each year."
+    },
+    {
+      "id": "pfd_close",
+      "group": "Alaska seasonal",
+      "module": "documents",
+      "title": "PFD application closes Mar 31",
+      "month": 3,
+      "day": 31,
+      "lead_days": 10,
+      "ladder": 3,
+      "confirm_yearly": true,
+      "source": "Alaska Permanent Fund Dividend Division, pfd.alaska.gov. Check the dates each year."
+    },
+    {
+      "id": "oil_change",
+      "group": "Vehicle",
+      "module": "vehicles",
+      "title": "Oil change",
+      "every_meter": 5000,
+      "meter_unit": "mi",
+      "every_days": 182,
+      "needs_type": "vehicle",
+      "est_minutes": 60
+    },
+    {
+      "id": "tire_rotation",
+      "group": "Vehicle",
+      "module": "vehicles",
+      "title": "Rotate tires",
+      "every_meter": 6000,
+      "meter_unit": "mi",
+      "every_days": 182,
+      "needs_type": "vehicle",
+      "est_minutes": 45
+    },
+    {
+      "id": "cabin_filter",
+      "group": "Vehicle",
+      "module": "vehicles",
+      "title": "Replace cabin air filter",
+      "every_meter": 15000,
+      "meter_unit": "mi",
+      "every_days": 365,
+      "needs_type": "vehicle",
+      "est_minutes": 15
+    },
+    {
+      "id": "engine_air_filter",
+      "group": "Vehicle",
+      "module": "vehicles",
+      "title": "Replace engine air filter",
+      "every_meter": 15000,
+      "meter_unit": "mi",
+      "every_days": 365,
+      "needs_type": "vehicle",
+      "est_minutes": 15
+    },
+    {
+      "id": "wipers",
+      "group": "Vehicle",
+      "module": "vehicles",
+      "title": "New wiper blades",
+      "month": 9,
+      "day": 15,
+      "needs_type": "vehicle",
+      "est_minutes": 10
+    },
+    {
+      "id": "battery_test",
+      "group": "Vehicle",
+      "module": "vehicles",
+      "title": "Test the battery before winter",
+      "month": 10,
+      "day": 1,
+      "needs_type": "vehicle",
+      "est_minutes": 20
+    },
+    {
+      "id": "coolant_check",
+      "group": "Vehicle",
+      "module": "vehicles",
+      "title": "Check coolant",
+      "every_days": 182,
+      "needs_type": "vehicle",
+      "est_minutes": 10
+    },
+    {
+      "id": "detector_test",
+      "group": "Safety",
+      "module": "preparedness",
+      "title": "Test smoke and CO detectors",
+      "every_days": 30,
+      "est_minutes": 10
+    },
+    {
+      "id": "detector_replace",
+      "group": "Safety",
+      "module": "preparedness",
+      "title": "Replace smoke and CO detectors",
+      "every_days": 3650,
+      "est_minutes": 30
+    },
+    {
+      "id": "extinguisher_check",
+      "group": "Safety",
+      "module": "preparedness",
+      "title": "Check fire extinguishers",
+      "every_days": 365,
+      "est_minutes": 10
+    },
+    {
+      "id": "first_aid",
+      "group": "Safety",
+      "module": "preparedness",
+      "title": "Restock first aid kit",
+      "every_days": 182,
+      "est_minutes": 15
+    },
+    {
+      "id": "generator_test",
+      "group": "Safety",
+      "module": "preparedness",
+      "title": "Run the generator test",
+      "every_days": 30,
+      "est_minutes": 20
+    },
+    {
+      "id": "water_rotate",
+      "group": "Safety",
+      "module": "preparedness",
+      "title": "Rotate stored water",
+      "every_days": 182,
+      "est_minutes": 20
+    },
+    {
+      "id": "insurance_shop",
+      "group": "Money",
+      "module": "documents",
+      "title": "Shop insurance rates",
+      "every_days": 365,
+      "est_minutes": 60
+    },
+    {
+      "id": "credit_report",
+      "group": "Money",
+      "module": "documents",
+      "title": "Check a credit report (rotate Equifax, Experian, TransUnion)",
+      "every_days": 122,
+      "est_minutes": 15,
+      "note": "Free at annualcreditreport.com."
+    },
+    {
+      "id": "sub_audit",
+      "group": "Money",
+      "module": "digital",
+      "title": "Audit subscriptions",
+      "every_days": 91,
+      "est_minutes": 20
+    },
+    {
+      "id": "est_taxes",
+      "group": "Money",
+      "module": "rentals",
+      "title": "Quarterly estimated taxes on rental income",
+      "dates": [
+        [
+          1,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          9,
+          15
+        ]
+      ],
+      "lead_days": 7,
+      "ladder": 3,
+      "confirm_yearly": true,
+      "source": "IRS Form 1040-ES due dates. They move when a date falls on a weekend or holiday."
+    },
+    {
+      "id": "dentist",
+      "group": "Life admin",
+      "module": "health",
+      "title": "Dentist cleaning",
+      "every_days": 182,
+      "lead_days": 21,
+      "note": "Book ahead."
+    },
+    {
+      "id": "eye_exam",
+      "group": "Life admin",
+      "module": "health",
+      "title": "Eye exam",
+      "every_days": 365,
+      "lead_days": 21
+    },
+    {
+      "id": "annual_checkup",
+      "group": "Life admin",
+      "module": "health",
+      "title": "Annual checkup",
+      "every_days": 365,
+      "lead_days": 21
+    },
+    {
+      "id": "photo_backup",
+      "group": "Life admin",
+      "module": "digital",
+      "title": "Back up photos",
+      "every_days": 30,
+      "est_minutes": 15
+    },
+    {
+      "id": "mattress",
+      "group": "Odd but useful",
+      "module": "home",
+      "title": "Rotate the mattress",
+      "every_days": 91,
+      "est_minutes": 10,
+      "ladder": 1
+    },
+    {
+      "id": "toothbrush",
+      "group": "Odd but useful",
+      "module": "health",
+      "title": "New toothbrush",
+      "every_days": 91,
+      "ladder": 1
+    },
+    {
+      "id": "sink_leaks",
+      "group": "Odd but useful",
+      "module": "home",
+      "title": "Check under sinks for leaks",
+      "every_days": 91,
+      "est_minutes": 10,
+      "ladder": 1
+    },
+    {
+      "id": "sump_pump",
+      "group": "Odd but useful",
+      "module": "home",
+      "title": "Test the sump pump",
+      "month": 4,
+      "day": 15,
+      "est_minutes": 10
+    },
+    {
+      "id": "clean_devices",
+      "group": "Odd but useful",
+      "module": "digital",
+      "title": "Clean phone and keyboard",
+      "every_days": 30,
+      "est_minutes": 5,
+      "ladder": 1
+    },
+    {
+      "id": "device_updates",
+      "group": "Digital",
+      "module": "digital",
+      "title": "Check device updates",
+      "every_days": 30,
+      "est_minutes": 15
+    },
+    {
+      "id": "backup_check",
+      "group": "Digital",
+      "module": "digital",
+      "title": "Check that backups work",
+      "every_days": 30,
+      "est_minutes": 10
+    },
+    {
+      "id": "security_review",
+      "group": "Digital",
+      "module": "digital",
+      "title": "Security review: 2FA, recovery info, old accounts",
+      "every_days": 91,
+      "est_minutes": 30
+    },
+    {
+      "id": "pet_flea_tick",
+      "group": "Pets",
+      "module": "pets",
+      "title": "Flea and tick dose",
+      "every_days": 30,
+      "needs_type": "pet",
+      "est_minutes": 5
+    },
+    {
+      "id": "pet_heartworm",
+      "group": "Pets",
+      "module": "pets",
+      "title": "Heartworm pill",
+      "every_days": 30,
+      "needs_type": "pet",
+      "est_minutes": 5
+    },
+    {
+      "id": "pet_nails",
+      "group": "Pets",
+      "module": "pets",
+      "title": "Trim nails",
+      "every_days": 30,
+      "needs_type": "pet",
+      "est_minutes": 15
+    },
+    {
+      "id": "pet_bath",
+      "group": "Pets",
+      "module": "pets",
+      "title": "Bath or groom",
+      "every_days": 42,
+      "needs_type": "pet",
+      "est_minutes": 30
+    },
+    {
+      "id": "pet_teeth",
+      "group": "Pets",
+      "module": "pets",
+      "title": "Brush teeth",
+      "every_days": 7,
+      "needs_type": "pet",
+      "est_minutes": 5,
+      "ladder": 1
+    },
+    {
+      "id": "pet_litter",
+      "group": "Pets",
+      "module": "pets",
+      "title": "Deep clean litter box",
+      "every_days": 14,
+      "needs_type": "pet",
+      "est_minutes": 20
+    },
+    {
+      "id": "pet_tank",
+      "group": "Pets",
+      "module": "pets",
+      "title": "Clean tank or cage",
+      "every_days": 14,
+      "needs_type": "pet",
+      "est_minutes": 30
+    },
+    {
+      "id": "pet_food_reorder",
+      "group": "Pets",
+      "module": "pets",
+      "title": "Reorder food",
+      "every_days": 28,
+      "needs_type": "pet",
+      "est_minutes": 5
+    }
   ],
   "checklists": [
-    { "id": "winterize", "name": "Winterize", "steps": ["Drain hoses", "Shut off outdoor spigots", "Test heat tape", "Check block heater and cord", "Fill wiper fluid (winter mix)", "Car winter kit in trunk", "Change furnace filter"] },
-    { "id": "spring", "name": "Spring opening", "steps": ["Studded tires off by May 1", "Turn on outdoor spigots", "Check roof and gutters", "Test sump pump", "Swap to summer wiper fluid"] },
-    { "id": "turnover", "name": "Room turnover", "steps": ["Ask tenant: renew or move out", "List the room if needed", "Schedule move-out inspection", "Take photos of the room", "Return deposit by the legal deadline (check AS 34.03.070)", "Clean and repair", "Change door codes or keys"] },
-    { "id": "move_in", "name": "Tenant move-in", "steps": ["Signed lease", "Deposit received", "Move-in inspection with photos", "Keys or codes given", "House rules shared", "Add rent to the ledger"] },
-    { "id": "packing", "name": "Packing basics", "steps": ["ID and wallet", "Phone and charger", "Meds", "Toiletries", "Clothes for each day", "Sleepwear", "Laptop and charger", "Snacks and water bottle", "House: trash out, thermostat down, lights on timer"] },
-    { "id": "packing_ak_winter", "name": "Alaska winter trip", "steps": ["Parka and base layers", "Insulated boots", "Hat, gloves, neck gaiter", "Hand warmers", "Headlamp", "Car kit: blanket, shovel, traction aid", "Phone battery pack", "Snacks and water", "Tell someone your route"] },
-    { "id": "go_bag", "name": "Go bag check", "steps": ["Water (1 gallon a person a day)", "Food for 3 days", "Flashlight and batteries", "First aid kit", "Copies of IDs", "Cash", "Meds for a week", "Warm layers", "Phone charger and battery pack"] },
-    { "id": "outage", "name": "Power outage", "steps": ["Check the utility outage map", "Unplug sensitive electronics", "Start generator outside only", "Keep fridge and freezer closed", "Check on neighbors", "Log the outage start time"] }
+    {
+      "id": "winterize",
+      "name": "Winterize",
+      "steps": [
+        "Drain hoses",
+        "Shut off outdoor spigots",
+        "Test heat tape",
+        "Check block heater and cord",
+        "Fill wiper fluid (winter mix)",
+        "Car winter kit in trunk",
+        "Change furnace filter"
+      ]
+    },
+    {
+      "id": "spring",
+      "name": "Spring opening",
+      "steps": [
+        "Studded tires off by May 1",
+        "Turn on outdoor spigots",
+        "Check roof and gutters",
+        "Test sump pump",
+        "Swap to summer wiper fluid"
+      ]
+    },
+    {
+      "id": "turnover",
+      "name": "Room turnover",
+      "steps": [
+        "Ask tenant: renew or move out",
+        "List the room if needed",
+        "Schedule move-out inspection",
+        "Take photos of the room",
+        "Return deposit by the legal deadline (check AS 34.03.070)",
+        "Clean and repair",
+        "Change door codes or keys"
+      ]
+    },
+    {
+      "id": "move_in",
+      "name": "Tenant move-in",
+      "steps": [
+        "Signed lease",
+        "Deposit received",
+        "Move-in inspection with photos",
+        "Keys or codes given",
+        "House rules shared",
+        "Add rent to the ledger"
+      ]
+    },
+    {
+      "id": "packing",
+      "name": "Packing basics",
+      "steps": [
+        "ID and wallet",
+        "Phone and charger",
+        "Meds",
+        "Toiletries",
+        "Clothes for each day",
+        "Sleepwear",
+        "Laptop and charger",
+        "Snacks and water bottle",
+        "House: trash out, thermostat down, lights on timer"
+      ]
+    },
+    {
+      "id": "packing_ak_winter",
+      "name": "Alaska winter trip",
+      "steps": [
+        "Parka and base layers",
+        "Insulated boots",
+        "Hat, gloves, neck gaiter",
+        "Hand warmers",
+        "Headlamp",
+        "Car kit: blanket, shovel, traction aid",
+        "Phone battery pack",
+        "Snacks and water",
+        "Tell someone your route"
+      ]
+    },
+    {
+      "id": "go_bag",
+      "name": "Go bag check",
+      "steps": [
+        "Water (1 gallon a person a day)",
+        "Food for 3 days",
+        "Flashlight and batteries",
+        "First aid kit",
+        "Copies of IDs",
+        "Cash",
+        "Meds for a week",
+        "Warm layers",
+        "Phone charger and battery pack"
+      ]
+    },
+    {
+      "id": "outage",
+      "name": "Power outage",
+      "steps": [
+        "Check the utility outage map",
+        "Unplug sensitive electronics",
+        "Start generator outside only",
+        "Keep fridge and freezer closed",
+        "Check on neighbors",
+        "Log the outage start time"
+      ]
+    }
   ]
 }

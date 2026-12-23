@@ -31,6 +31,8 @@ use scheduler::reminders::{self, Reminder, Snooze};
 pub struct AppState {
     pub(crate) paths: DbPaths,
     pub(crate) conn: Mutex<Option<Connection>>,
+    /// The open password vault, if unlocked. Separate from the app lock.
+    pub(crate) vault: Mutex<Option<vault::Session>>,
 }
 
 /// Commands return plain text errors the UI can show as-is.
@@ -89,6 +91,8 @@ fn unlock(app: AppHandle, state: State<AppState>, password: String) -> CmdResult
 fn lock(state: State<AppState>) -> CmdResult<()> {
     // Dropping the connection closes the file. The key is gone from memory.
     *state.conn.lock().unwrap() = None;
+    // Locking the app locks the vault too.
+    *state.vault.lock().unwrap() = None;
     Ok(())
 }
 
@@ -303,11 +307,12 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, None))
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_fs::init())
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
-            app.manage(AppState { paths: DbPaths::in_dir(&dir), conn: Mutex::new(None) });
+            app.manage(AppState { paths: DbPaths::in_dir(&dir), conn: Mutex::new(None), vault: Mutex::new(None) });
             agent::setup_tray(app.handle())?;
             agent::start(app.handle().clone());
             // Spec: the agent starts at Windows login. Only for installed builds.
@@ -433,6 +438,20 @@ pub fn run() {
             commands::life::rent_notice,
             commands::life::rent_years,
             commands::life::away_now,
+            commands::vault::vault_status,
+            commands::vault::vault_create,
+            commands::vault::vault_unlock,
+            commands::vault::vault_recover,
+            commands::vault::vault_lock,
+            commands::vault::vault_change_master,
+            commands::vault::vault_reveal,
+            commands::vault::vault_copy,
+            commands::vault::vault_save,
+            commands::vault::vault_delete,
+            commands::vault::vault_generate,
+            commands::vault::vault_import,
+            commands::vault::accounts_overview,
+            commands::vault::vault_check,
             commands::gym::gym_board,
             commands::gym::gym_library,
             commands::gym::gym_create_plan,

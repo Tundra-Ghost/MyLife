@@ -263,7 +263,7 @@ pub fn save(conn: &Connection, id: Option<&str>, input: &ItemInput, now: DateTim
     let mut data = Map::new();
     // Keep app-owned keys from the old copy.
     if let Some(Value::Object(o)) = old.as_ref().map(|o| &o.data) {
-        for k in ["checklist", "checklist_name", "pills_as_of"] {
+        for k in ["checklist", "checklist_name", "pills_as_of", "pw_health", "has_password"] {
             if let Some(v) = o.get(k) {
                 data.insert(k.into(), v.clone());
             }

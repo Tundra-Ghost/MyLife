@@ -10,3 +10,6 @@ New ideas go here instead of into the build (build rule 3).
 - Weather triggers for "first freeze" (winterize checklist) and "heavy snow" (roof check) once NWS is wired in.
 - Suggest a time slot this week for due car service, like the spec's oil change example.
 - Turn journal notes with dates into calendar events.
+- Windows Hello for vault quick unlock and re-check to reveal (spec asks for it; needs Windows testing).
+- Lock the vault when Windows locks (WTS session notifications).
+- Restore a vault backup from Settings.

@@ -66,8 +66,21 @@ pub fn sync_all(app: &AppHandle) {
     }
 }
 
+/// When the last tick ran. A long gap means the PC was asleep.
+static LAST_TICK: std::sync::Mutex<Option<std::time::Instant>> = std::sync::Mutex::new(None);
+
 /// One pass: run rules, then show due reminders. Does nothing while locked.
 pub fn tick(app: &AppHandle) {
+    // Spec: the vault locks after 5 minutes idle and when the PC sleeps.
+    let slept = LAST_TICK
+        .lock()
+        .map(|mut t| {
+            let gap = t.map(|t| t.elapsed() > std::time::Duration::from_secs(TICK_SECONDS * 3)).unwrap_or(false);
+            *t = Some(std::time::Instant::now());
+            gap
+        })
+        .unwrap_or(false);
+    crate::commands::vault::auto_lock(app, slept);
     let state = app.state::<AppState>();
     let notices = {
         let Ok(guard) = state.conn.lock() else { return };
