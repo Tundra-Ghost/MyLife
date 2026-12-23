@@ -65,6 +65,10 @@ pub fn sync_all(app: &AppHandle) {
     if let Ok(n) = crate::integrations::gmail::sync(&state) {
         changed |= n > 0;
     }
+    // US holidays, once a year (next year too from December).
+    if let Ok(n) = crate::integrations::holidays::sync(&state) {
+        changed |= n > 0;
+    }
     // Weather fetches itself at most every 3 hours.
     if let Ok(n) = crate::integrations::weather::sync(&state, false) {
         changed |= n > 0;

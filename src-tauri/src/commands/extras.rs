@@ -138,3 +138,25 @@ pub fn notify_now(app: tauri::AppHandle, text: String) -> CmdResult<()> {
 pub fn weekly_keep(state: State<AppState>, task_id: String) -> CmdResult<()> {
     with_db(&state, |c| weekly::keep(c, &task_id, Utc::now()))
 }
+
+#[tauri::command]
+pub fn holidays_get(state: State<AppState>) -> CmdResult<bool> {
+    with_db(&state, crate::integrations::holidays::is_on)
+}
+
+/// Turns US holidays on or off. On fetches them right away.
+#[tauri::command]
+pub async fn holidays_set(app: tauri::AppHandle, on: bool) -> CmdResult<usize> {
+    use tauri::Manager;
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = app.state::<AppState>();
+        crate::integrations::with_conn(&state, |c| crate::integrations::holidays::set_on(c, on))?;
+        if on {
+            crate::integrations::holidays::sync(&state)
+        } else {
+            Ok(0)
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}

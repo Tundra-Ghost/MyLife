@@ -5,7 +5,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { Button, Drawer, ErrorText, Field, field, Section, useAction } from "../../core/ui";
 import { formatDay } from "../../core/time";
 import { usd } from "../money/money";
-import { lifeApi, type Catalog, type ItemDetail as Detail, type TypeDef } from "./api";
+import { isImage, lifeApi, type FileText, type Catalog, type ItemDetail as Detail, type TypeDef } from "./api";
 import { fieldText, ItemEditor } from "./Fields";
 import { panelFor } from "./Panels";
 import { TemplatePicker, UpkeepEditor, UpkeepList } from "./Upkeep";
@@ -217,26 +217,94 @@ function Checklist({ d, catalog }: { d: Detail; catalog: Catalog }) {
 
 function Files({ d }: { d: Detail }) {
   const { run, error } = useAction();
+  const [reading, setReading] = useState<string | null>(null);
+  const [shown, setShown] = useState<string | null>(null);
+  const [guess, setGuess] = useState<FileText["receipt"] | null>(null);
+  const isReceipt = d.item.type === "receipt";
+
+  async function read(fileId: string) {
+    setReading(fileId);
+    await run(async () => {
+      const r = await lifeApi.readFile(fileId);
+      setShown(fileId);
+      if (isReceipt) setGuess(r.receipt);
+    });
+    setReading(null);
+  }
   async function attach() {
     const p = await open({ multiple: false, directory: false });
-    if (typeof p === "string") run(() => lifeApi.attach(d.item.id, p));
+    if (typeof p !== "string") return;
+    const f = await run(() => lifeApi.attach(d.item.id, p));
+    // Photos and scans are read right away, so search finds their text.
+    if (f && isImage(p)) await read(f.id);
   }
+  async function fill() {
+    if (!guess) return;
+    const data = d.item.data as Record<string, unknown>;
+    await run(async () => {
+      if (guess.store && !data.store) await lifeApi.setField(d.item.id, "store", guess.store);
+      if (guess.total_cents != null && data.price_cents == null) await lifeApi.setField(d.item.id, "price_cents", guess.total_cents);
+      if (guess.bought_on && !data.bought_on) await lifeApi.setField(d.item.id, "bought_on", guess.bought_on);
+    });
+    setGuess(null);
+  }
+
   return (
     <Section title="Files" right={<Button onClick={attach}>+ Link a file</Button>}>
       {d.files.length === 0 ? (
-        <p className="text-sm text-slate-500">Link scans, photos, manuals, or receipts. The file stays where it is.</p>
+        <p className="text-sm text-slate-500">
+          Link scans, photos, manuals, or receipts. The file stays where it is. Text in photos is read on this PC so search can find it.
+        </p>
       ) : (
         <div className="space-y-1">
           {d.files.map((f) => (
-            <div key={f.id} className="flex items-center justify-between gap-2 text-sm">
-              <button className="truncate text-left text-brand hover:underline" onClick={() => run(() => lifeApi.openFile(f.id))} title={f.path}>
-                {f.name}
-              </button>
-              <button className="text-xs text-slate-500 hover:text-slate-300" onClick={() => run(() => lifeApi.detach(f.id))} title="Removes the link only. The file is not touched.">
-                Unlink
-              </button>
+            <div key={f.id} className="text-sm">
+              <div className="flex items-center justify-between gap-2">
+                <button className="truncate text-left text-brand hover:underline" onClick={() => run(() => lifeApi.openFile(f.id))} title={f.path}>
+                  {f.name}
+                </button>
+                <div className="flex shrink-0 gap-3 text-xs text-slate-500">
+                  {f.text ? (
+                    <button className="hover:text-slate-300" onClick={() => setShown(shown === f.id ? null : f.id)}>
+                      {shown === f.id ? "Hide text" : "Show text"}
+                    </button>
+                  ) : (
+                    isImage(f.path) && (
+                      <button className="hover:text-slate-300" onClick={() => read(f.id)} disabled={reading !== null}>
+                        {reading === f.id ? "Reading..." : "Read text"}
+                      </button>
+                    )
+                  )}
+                  {f.text && isReceipt && (
+                    <button className="hover:text-slate-300" onClick={() => read(f.id)} disabled={reading !== null}>
+                      Fill from receipt
+                    </button>
+                  )}
+                  <button className="hover:text-slate-300" onClick={() => run(() => lifeApi.detach(f.id))} title="Removes the link only. The file is not touched.">
+                    Unlink
+                  </button>
+                </div>
+              </div>
+              {shown === f.id && f.text && (
+                <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap rounded bg-slate-950 p-2 text-xs text-slate-400">{f.text}</pre>
+              )}
             </div>
           ))}
+        </div>
+      )}
+      {guess && (guess.store || guess.total_cents != null || guess.bought_on) && (
+        <div className="mt-2 rounded-lg border border-slate-700 p-2 text-sm">
+          <p className="text-slate-300">
+            The receipt seems to say:
+            {guess.store && <> {guess.store}.</>}
+            {guess.total_cents != null && <> Total {usd(guess.total_cents)}.</>}
+            {guess.bought_on && <> Bought {formatDay(guess.bought_on)}, {guess.bought_on.slice(0, 4)}.</>}
+          </p>
+          <p className="text-xs text-slate-500">Only empty fields are filled. Check them after.</p>
+          <div className="mt-2 flex gap-2">
+            <Button onClick={fill}>Fill them in</Button>
+            <Button onClick={() => setGuess(null)}>No thanks</Button>
+          </div>
         </div>
       )}
       <ErrorText error={error} />

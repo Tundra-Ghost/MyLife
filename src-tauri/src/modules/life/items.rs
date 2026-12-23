@@ -63,6 +63,8 @@ pub struct Attached {
     pub path: String,
     pub name: String,
     pub created_at: String,
+    /// Text read from the image, when it has been read.
+    pub text: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -479,7 +481,7 @@ pub fn attach(conn: &Connection, item_id: &str, path: &str, now: DateTime<Utc>) 
     let id = ids::new_id();
     let at = ids::now_iso();
     conn.execute("INSERT INTO files (id, item_id, path, sha256, created_at) VALUES (?1, ?2, ?3, ?4, ?5)", params![id, item_id, path, sha, at])?;
-    Ok(Attached { id, name: file_name(path), path: path.into(), created_at: at })
+    Ok(Attached { id, name: file_name(path), path: path.into(), created_at: at, text: None })
 }
 
 fn file_name(path: &str) -> String {
@@ -487,11 +489,11 @@ fn file_name(path: &str) -> String {
 }
 
 pub fn files(conn: &Connection, item_id: &str) -> Result<Vec<Attached>, DbError> {
-    let mut stmt = conn.prepare("SELECT id, path, created_at FROM files WHERE item_id = ?1 ORDER BY created_at")?;
+    let mut stmt = conn.prepare("SELECT id, path, created_at, ocr_text FROM files WHERE item_id = ?1 ORDER BY created_at")?;
     let out = stmt
         .query_map(params![item_id], |r| {
             let path: String = r.get(1)?;
-            Ok(Attached { id: r.get(0)?, name: file_name(&path), path, created_at: r.get(2)? })
+            Ok(Attached { id: r.get(0)?, name: file_name(&path), path, created_at: r.get(2)?, text: r.get(3)? })
         })?
         .collect::<Result<_, _>>()?;
     Ok(out)
@@ -499,6 +501,15 @@ pub fn files(conn: &Connection, item_id: &str) -> Result<Vec<Attached>, DbError>
 
 pub fn file_path(conn: &Connection, file_id: &str) -> Result<String, DbError> {
     conn.query_row("SELECT path FROM files WHERE id = ?1", params![file_id], |r| r.get(0)).optional()?.ok_or(DbError::NotFound)
+}
+
+/// Saves text read from a file so search can find it.
+pub fn set_file_text(conn: &Connection, file_id: &str, text: &str) -> Result<(), DbError> {
+    let n = conn.execute("UPDATE files SET ocr_text = ?2 WHERE id = ?1", params![file_id, text])?;
+    if n == 0 {
+        return Err(DbError::NotFound);
+    }
+    Ok(())
 }
 
 /// Removes the link only. The file on disk is not touched.

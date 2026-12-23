@@ -12,6 +12,7 @@ import {
   ThemeCard,
   PushSettingsCard,
   WeatherSettings,
+  HolidaysCard,
 } from "./ExtrasSettings";
 import { PlaidSettings } from "../modules/money/PlaidSettings";
 
@@ -138,6 +139,7 @@ export function SettingsView() {
       <PlaidSettings />
       <PushSettingsCard />
       <WeatherSettings />
+      <HolidaysCard />
       <AiSettingsCard />
       <Section title="Backups">
         <p className="text-sm text-slate-400">

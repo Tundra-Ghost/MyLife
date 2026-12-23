@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 3: Reading receipts, and holidays
+
+- Photos and scans linked to any item are read on this PC. Their text shows under the file and search finds it.
+- Receipts: "Fill from receipt" fills the store, total, and date from the photo.
+- US holidays on the calendar. Turn them off in Settings.
+
 ## Phase 3: Email
 
 - Email screen for Gmail. Found: bills, receipts, packages, and bookings pulled from your mail, added with one click.

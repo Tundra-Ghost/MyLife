@@ -189,8 +189,8 @@ pub fn pending_pushes(conn: &Connection, now: DateTime<Utc>) -> Result<Vec<Push>
     let cutoff = ids::to_iso(now - Duration::days(PUSH_FROM_DAYS));
     let mut stmt = conn.prepare(
         "SELECT id, external_id, archived_at, updated_at, title, starts_at, ends_at, all_day, rrule FROM events
-         WHERE (external_id IS NULL AND archived_at IS NULL AND (rrule IS NOT NULL OR coalesce(ends_at, starts_at) >= ?1))
-            OR (external_id IS NOT NULL AND (synced_at IS NULL OR updated_at > synced_at))",
+         WHERE source != 'holiday' AND (external_id IS NULL AND archived_at IS NULL AND (rrule IS NOT NULL OR coalesce(ends_at, starts_at) >= ?1))
+            OR source != 'holiday' AND (external_id IS NOT NULL AND (synced_at IS NULL OR updated_at > synced_at))",
     )?;
     let rows = stmt.query_map(params![cutoff], |r| {
         let id: String = r.get(0)?;

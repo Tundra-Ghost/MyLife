@@ -105,6 +105,32 @@ export function WeatherSettings() {
   );
 }
 
+/** US holidays on the calendar, from Nager.Date. On by default. */
+export function HolidaysCard() {
+  const h = useQuery({
+    queryKey: ["holidays"],
+    queryFn: () => invoke<boolean>("holidays_get"),
+  });
+  const { run, error, busy } = useAction();
+  if (h.data === undefined) return null;
+  async function set(on: boolean) {
+    await run(() => invoke<number>("holidays_set", { on }));
+    void h.refetch();
+  }
+  return (
+    <Section title="Holidays">
+      <p className="text-sm text-slate-400">
+        US holidays show on your calendar. They stay in MyLife and are not
+        sent to Google.
+      </p>
+      <ErrorText error={error} />
+      <Button onClick={() => set(!h.data)} disabled={busy}>
+        {h.data ? "Turn off" : "Turn on"}
+      </Button>
+    </Section>
+  );
+}
+
 interface PushSettings {
   on: boolean;
   server: string;

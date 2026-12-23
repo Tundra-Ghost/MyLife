@@ -40,5 +40,9 @@ sha2 = "0.10"
 sha1 = "0.10"
 tauri-plugin-clipboard-manager = "2"
 
+# Offline text reading with the OCR engine built into Windows. See docs/DECISIONS.md.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Foundation", "Graphics_Imaging", "Media_Ocr", "Storage", "Storage_Streams", "Win32_System_WinRT"] }
+
 [dev-dependencies]
 tempfile = "3"

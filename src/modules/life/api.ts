@@ -108,7 +108,21 @@ export interface Attached {
   path: string;
   name: string;
   created_at: string;
+  /** Text read from the image, once read. */
+  text: string | null;
 }
+
+export interface FileText {
+  text: string;
+  receipt: {
+    store: string | null;
+    total_cents: number | null;
+    bought_on: string | null;
+  };
+}
+
+const IMAGE = /\.(png|jpe?g|bmp|gif|tiff?)$/i;
+export const isImage = (path: string) => IMAGE.test(path);
 
 export interface HistoryLine {
   on: string;
@@ -359,6 +373,7 @@ export const lifeApi = {
   attach: (itemId: string, path: string) => invoke<Attached>("life_attach", { itemId, path }),
   detach: (fileId: string) => invoke<void>("life_detach", { fileId }),
   openFile: (fileId: string) => invoke<void>("life_open_file", { fileId }),
+  readFile: (fileId: string) => invoke<FileText>("life_file_read", { fileId }),
 
   upkeep: (module?: string | null) => invoke<Upkeep[]>("upkeep_list", { module: module ?? null }),
   saveUpkeep: (id: string | null, input: UpkeepInput) => invoke<Upkeep>("upkeep_save", { id, input }),
