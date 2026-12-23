@@ -27,7 +27,7 @@ pub struct LifeItem {
     pub dates: Vec<FieldDate>,
     /// Latest meter reading (miles, hours), if the type has a meter.
     pub meter: Option<Reading>,
-    /// Upkeep jobs on this item that are due or due soon.
+    /// Upkeep jobs on this item that are due now or overdue.
     pub due: usize,
     pub files: usize,
 }
@@ -85,7 +85,7 @@ fn build(conn: &Connection, r: Raw, today: NaiveDate, now: DateTime<Utc>) -> Res
     let data: Value = serde_json::from_str(&data).unwrap_or_else(|_| Value::Object(Map::new()));
     let dates = field_dates(&module, &kind, &data, today, now);
     let meter = if type_def(&module, &kind).and_then(|t| t.meter.as_ref()).is_some() { latest_reading(conn, &id)? } else { None };
-    let due = upkeep::for_item(conn, &id, now)?.iter().filter(|u| u.status != "ok").count();
+    let due = upkeep::for_item(conn, &id, now)?.iter().filter(|u| u.status == "due" || u.status == "overdue").count();
     let files: i64 = conn.query_row("SELECT count(*) FROM files WHERE item_id = ?1", params![id], |r| r.get(0))?;
     Ok(LifeItem { id, module, kind, title, status, data, created_at, updated_at, dates, meter, due, files: files as usize })
 }

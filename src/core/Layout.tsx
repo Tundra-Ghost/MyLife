@@ -14,6 +14,11 @@ import { SettingsView } from "./SettingsView";
 import { ChoresView } from "../modules/chores/ChoresView";
 import { GymView } from "../modules/gym/GymView";
 import { MoneyView } from "../modules/money/MoneyView";
+import { lifeApi } from "../modules/life/api";
+import { useCatalog } from "../modules/life/Fields";
+import { LifeDashboard } from "../modules/life/LifeDashboard";
+import { LibraryView } from "../modules/life/Library";
+import { ModuleView } from "../modules/life/ModuleView";
 
 /** Sidebar, in groups. Alt+1 to Alt+9 open the first nine. */
 const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
@@ -27,10 +32,10 @@ const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
       { id: "gym", label: "Gym" },
       { id: "money", label: "Money" },
       { id: "rules", label: "Reminders" },
+      { id: "life", label: "Life overview" },
     ],
   },
 ];
-const FLAT = NAV.flatMap((g) => g.items);
 
 /** Which component draws each screen. */
 const SCREENS: Record<string, () => JSX.Element | null> = {
@@ -42,6 +47,8 @@ const SCREENS: Record<string, () => JSX.Element | null> = {
   money: MoneyView,
   rules: RulesView,
   settings: SettingsView,
+  life: LifeDashboard,
+  library: LibraryView,
 };
 
 export function Layout() {
@@ -49,6 +56,12 @@ export function Layout() {
   const qc = useQueryClient();
   // Shown in the sidebar so you can tell which build is installed.
   const version = useQuery({ queryKey: ["version"], queryFn: getVersion, staleTime: Infinity });
+  // Life sections come from the catalog. Ones you turned off are hidden.
+  const catalog = useCatalog();
+  const off = useQuery({ queryKey: ["life-off"], queryFn: lifeApi.modulesOff });
+  const lifeNav = (catalog?.modules ?? []).filter((m) => !(off.data ?? []).includes(m.id)).map((m) => ({ id: m.id as Screen, label: m.name }));
+  const nav = [...NAV, { group: "Life", items: lifeNav }];
+  const FLAT = nav.flatMap((g) => g.items);
 
   // Keyboard: Alt+1 to Alt+4 switch screens, Ctrl+N opens quick capture.
   useEffect(() => {
@@ -67,7 +80,7 @@ export function Layout() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [setScreen, setCaptureOpen]);
+  }, [setScreen, setCaptureOpen, FLAT]);
 
   async function lock() {
     await api.lock();
@@ -80,11 +93,11 @@ export function Layout() {
       <nav className="flex w-48 shrink-0 flex-col gap-1 border-r border-slate-800 p-3">
         <div className="mb-4 px-3 text-lg font-semibold text-brand">MyLife</div>
         <div className="min-h-0 flex-1 space-y-1 overflow-y-auto">
-          {NAV.map((g) => (
+          {nav.map((g) => (
             <div key={g.group} className="space-y-0.5">
               {g.group && <div className="mt-3 px-3 pb-1 text-xs uppercase tracking-wide text-slate-600">{g.group}</div>}
               {g.items.map((n) => {
-                const i = FLAT.indexOf(n);
+                const i = FLAT.findIndex((x) => x.id === n.id);
                 return (
                   <button
                     key={n.id}
@@ -127,6 +140,7 @@ export function Layout() {
 
       <main className="min-w-0 flex-1 overflow-y-auto p-8">
         {(() => {
+          if (catalog?.modules.some((m) => m.id === screen)) return <ModuleView key={screen} moduleId={screen} />;
           const View = SCREENS[screen] ?? TodayView;
           return <View />;
         })()}
