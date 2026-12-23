@@ -3,6 +3,7 @@
 
 pub mod chores;
 pub mod google;
+pub mod email;
 pub mod extras;
 pub mod gym;
 pub mod life;

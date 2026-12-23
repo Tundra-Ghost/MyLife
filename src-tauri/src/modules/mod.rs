@@ -2,6 +2,7 @@
 
 pub mod calendar;
 pub mod chores;
+pub mod email;
 pub mod gym;
 pub mod life;
 pub mod money;

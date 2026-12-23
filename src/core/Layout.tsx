@@ -22,6 +22,7 @@ import { LifeDashboard } from "../modules/life/LifeDashboard";
 import { LibraryView } from "../modules/life/Library";
 import { ModuleView } from "../modules/life/ModuleView";
 import { VaultView } from "../modules/vault/VaultView";
+import { EmailView } from "../modules/email/EmailView";
 
 /** Sidebar, in groups. Alt+1 to Alt+9 open the first nine. */
 const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
@@ -34,6 +35,7 @@ const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
       { id: "chores", label: "Chores" },
       { id: "gym", label: "Gym" },
       { id: "money", label: "Money" },
+      { id: "email", label: "Email" },
       { id: "vault", label: "Passwords" },
       { id: "rules", label: "Reminders" },
       { id: "life", label: "Life overview" },
@@ -54,6 +56,7 @@ const SCREENS: Record<string, () => JSX.Element | null> = {
   life: LifeDashboard,
   library: LibraryView,
   vault: VaultView,
+  email: EmailView,
 };
 
 export function Layout() {

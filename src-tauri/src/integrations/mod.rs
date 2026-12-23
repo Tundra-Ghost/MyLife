@@ -8,6 +8,7 @@
 //!   service can't freeze the app.
 
 pub mod gcal;
+pub mod gmail;
 pub mod google;
 pub mod http;
 pub mod hibp;
