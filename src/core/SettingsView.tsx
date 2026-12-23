@@ -7,6 +7,12 @@ import { formatDay, formatTime } from "./time";
 import { localDate } from "./capture/parse";
 import { Button, Section, ShortList, useRefresh } from "./ui";
 import { GoogleSettings } from "./GoogleSettings";
+import {
+  AiSettingsCard,
+  ThemeCard,
+  PushSettingsCard,
+  WeatherSettings,
+} from "./ExtrasSettings";
 import { PlaidSettings } from "../modules/money/PlaidSettings";
 
 function when(iso: string) {
@@ -15,10 +21,15 @@ function when(iso: string) {
 
 /** "mylife-20261006T051500Z-daily.db" to a readable label. */
 function label(name: string) {
-  const m = name.match(/^mylife-(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z-(.+)\.db$/);
+  const m = name.match(
+    /^mylife-(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z-(.+)\.db$/,
+  );
   if (!m) return name;
   const iso = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`;
-  const kind = { daily: "Daily", manual: "Manual", prerestore: "Before a restore" }[m[7]] ?? (m[7].startsWith("premigrate") ? "Before an update" : m[7]);
+  const kind =
+    { daily: "Daily", manual: "Manual", prerestore: "Before a restore" }[
+      m[7]
+    ] ?? (m[7].startsWith("premigrate") ? "Before an update" : m[7]);
   return `${when(iso)} · ${kind}`;
 }
 
@@ -38,7 +49,9 @@ function RestoreRow({ name, bytes }: { name: string; bytes: number }) {
       setAsking(false);
       // Everything changed, so reload all data.
       qc.invalidateQueries();
-      window.alert("Restored. Your data before the restore was saved as a backup too.");
+      window.alert(
+        "Restored. Your data before the restore was saved as a backup too.",
+      );
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -51,14 +64,17 @@ function RestoreRow({ name, bytes }: { name: string; bytes: number }) {
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1 text-sm">
           <div className="truncate">{label(name)}</div>
-          <div className="text-xs text-slate-500">{Math.max(1, Math.round(bytes / 1024))} KB</div>
+          <div className="text-xs text-slate-500">
+            {Math.max(1, Math.round(bytes / 1024))} KB
+          </div>
         </div>
         <Button onClick={() => setAsking(!asking)}>Restore</Button>
       </div>
       {asking && (
         <div className="space-y-2">
           <p className="text-xs text-slate-400">
-            This replaces all your current data with this backup. Your current data is backed up first. Enter your app password to go ahead.
+            This replaces all your current data with this backup. Your current
+            data is backed up first. Enter your app password to go ahead.
           </p>
           <div className="flex gap-2">
             <input
@@ -68,7 +84,11 @@ function RestoreRow({ name, bytes }: { name: string; bytes: number }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <Button kind="action" onClick={restore} disabled={!password || busy}>
+            <Button
+              kind="action"
+              onClick={restore}
+              disabled={!password || busy}
+            >
               Restore this backup
             </Button>
           </div>
@@ -86,7 +106,10 @@ export function SettingsView() {
 
   async function pickFolder() {
     setError("");
-    const dir = await open({ directory: true, title: "Pick a folder for backups" });
+    const dir = await open({
+      directory: true,
+      title: "Pick a folder for backups",
+    });
     if (typeof dir !== "string") return;
     try {
       await api.setBackupDir(dir);
@@ -110,11 +133,17 @@ export function SettingsView() {
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <h1 className="text-2xl font-semibold">Settings</h1>
+      <ThemeCard />
       <GoogleSettings />
       <PlaidSettings />
+      <PushSettingsCard />
+      <WeatherSettings />
+      <AiSettingsCard />
       <Section title="Backups">
         <p className="text-sm text-slate-400">
-          MyLife backs up once a day. Backups stay encrypted with your app password. A cloud-synced folder like OneDrive keeps a copy off this PC.
+          MyLife backs up once a day. Backups stay encrypted with your app
+          password. A cloud-synced folder like OneDrive keeps a copy off this
+          PC.
         </p>
         {d && (
           <div className="space-y-1 text-sm">
@@ -135,7 +164,11 @@ export function SettingsView() {
           </Button>
         </div>
         {error && <p className="text-sm text-accent">{error}</p>}
-        <ShortList items={d?.files ?? []} empty="No backups in this folder yet." render={(f) => <RestoreRow key={f.name} {...f} />} />
+        <ShortList
+          items={d?.files ?? []}
+          empty="No backups in this folder yet."
+          render={(f) => <RestoreRow key={f.name} {...f} />}
+        />
       </Section>
     </div>
   );

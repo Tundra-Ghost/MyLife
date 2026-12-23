@@ -575,7 +575,7 @@ function Generator() {
             type="number"
             min={8}
             max={128}
-            className={`${field} w-20`}
+            className={field.replace("w-full", "w-20")}
             value={o.length}
             onChange={(e) => setO({ ...o, length: Number(e.target.value) })}
           />

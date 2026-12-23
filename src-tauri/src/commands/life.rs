@@ -346,3 +346,14 @@ pub fn rent_years(state: State<AppState>) -> CmdResult<Vec<rentals::RentYear>> {
 pub fn away_now(state: State<AppState>) -> CmdResult<Option<travel::Away>> {
     with_db(&state, |c| travel::away_now(c, Utc::now()))
 }
+
+/// Refreshes the search index. Called when the search box opens.
+#[tauri::command]
+pub fn search_prepare(state: State<AppState>) -> CmdResult<usize> {
+    with_db(&state, crate::modules::search::rebuild)
+}
+
+#[tauri::command]
+pub fn search(state: State<AppState>, text: String) -> CmdResult<Vec<crate::modules::search::Hit>> {
+    with_db(&state, |c| crate::modules::search::search(c, &text, 20))
+}

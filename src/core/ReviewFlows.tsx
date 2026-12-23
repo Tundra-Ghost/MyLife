@@ -1,4 +1,5 @@
 // Daily brief (morning) and evening shutdown. Both are short, guided flows.
+import { WeatherLine } from "./ExtrasSettings";
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, errorText, type Task, type Today } from "./api";
@@ -6,11 +7,23 @@ import { localDate } from "./capture/parse";
 import { formatDay, formatTime } from "./time";
 import { Button, useEscape, useRefresh } from "./ui";
 
-function Modal({ children, onClose }: { children: ReactNode; onClose: () => void }) {
+function Modal({
+  children,
+  onClose,
+}: {
+  children: ReactNode;
+  onClose: () => void;
+}) {
   useEscape(onClose);
   return (
-    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-black/60 py-[8vh]" onClick={onClose}>
-      <div className="w-full max-w-lg space-y-5 rounded-xl bg-slate-950 p-6 ring-1 ring-slate-800" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-black/60 py-[8vh]"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-lg space-y-5 rounded-xl bg-slate-950 p-6 ring-1 ring-slate-800"
+        onClick={(e) => e.stopPropagation()}
+      >
         {children}
       </div>
     </div>
@@ -22,10 +35,22 @@ function greeting(now: Date) {
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 }
 
-export function DailyBrief({ today, onClose }: { today: Today; onClose: () => void }) {
+export function DailyBrief({
+  today,
+  onClose,
+}: {
+  today: Today;
+  onClose: () => void;
+}) {
   const refresh = useRefresh();
-  const tasks = useQuery({ queryKey: ["tasks", "active"], queryFn: () => api.tasks("active") });
-  const reminders = useQuery({ queryKey: ["reminders"], queryFn: api.reminders });
+  const tasks = useQuery({
+    queryKey: ["tasks", "active"],
+    queryFn: () => api.tasks("active"),
+  });
+  const reminders = useQuery({
+    queryKey: ["reminders"],
+    queryFn: api.reminders,
+  });
   const [text, setText] = useState("");
   const [error, setError] = useState("");
 
@@ -42,7 +67,10 @@ export function DailyBrief({ today, onClose }: { today: Today; onClose: () => vo
   async function addAndPick() {
     if (!text.trim()) return;
     try {
-      const t = await api.createTask({ title: text, data: { due_on: today.date } });
+      const t = await api.createTask({
+        title: text,
+        data: { due_on: today.date },
+      });
       await pick(t.id);
     } catch (e) {
       setError(errorText(e));
@@ -65,18 +93,28 @@ export function DailyBrief({ today, onClose }: { today: Today; onClose: () => vo
 
       <div className="space-y-1 text-sm">
         <p className="font-semibold text-slate-300">Today</p>
-        {today.events.length === 0 && <p className="text-slate-500">Nothing on the calendar.</p>}
-        {today.events.filter((e) => e.all_day).map((e) => (
-          <p key={e.id}>{e.title} (all day)</p>
-        ))}
+        {today.events.length === 0 && (
+          <p className="text-slate-500">Nothing on the calendar.</p>
+        )}
+        {today.events
+          .filter((e) => e.all_day)
+          .map((e) => (
+            <p key={e.id}>{e.title} (all day)</p>
+          ))}
         {timed.map((e) => (
           <p key={e.id + e.starts_at}>
-            <span className="text-slate-500">{formatTime(e.starts_at)}</span> {e.title}
+            <span className="text-slate-500">{formatTime(e.starts_at)}</span>{" "}
+            {e.title}
           </p>
         ))}
+        <WeatherLine />
         <p className="pt-1 text-slate-400">
-          {today.due_today.length + today.top.filter((t) => t.data.due_on === today.date).length} due today
-          {reminders.data && reminders.data.length > 0 && ` · ${reminders.data.length} reminders waiting`}
+          {today.due_today.length +
+            today.top.filter((t) => t.data.due_on === today.date).length}{" "}
+          due today
+          {reminders.data &&
+            reminders.data.length > 0 &&
+            ` · ${reminders.data.length} reminders waiting`}
           {today.catch_up_count > 0 && ` · ${today.catch_up_count} in Catch-up`}
         </p>
       </div>
@@ -85,7 +123,11 @@ export function DailyBrief({ today, onClose }: { today: Today; onClose: () => vo
         <p className="text-lg font-semibold">What is your one must-do today?</p>
         <div className="space-y-1">
           {(tasks.data ?? []).slice(0, 7).map((t) => (
-            <button key={t.id} onClick={() => pick(t.id)} className="block w-full truncate rounded-lg bg-slate-900 px-3 py-2 text-left text-sm hover:bg-slate-800">
+            <button
+              key={t.id}
+              onClick={() => pick(t.id)}
+              className="block w-full truncate rounded-lg bg-slate-900 px-3 py-2 text-left text-sm hover:bg-slate-800"
+            >
               {t.title}
             </button>
           ))}
@@ -104,7 +146,10 @@ export function DailyBrief({ today, onClose }: { today: Today; onClose: () => vo
         </div>
         {error && <p className="text-sm text-accent">{error}</p>}
       </div>
-      <button onClick={skip} className="text-sm text-slate-500 hover:text-slate-300">
+      <button
+        onClick={skip}
+        className="text-sm text-slate-500 hover:text-slate-300"
+      >
         Skip for today
       </button>
     </Modal>
@@ -125,11 +170,20 @@ export function EveningShutdown({ onClose }: { onClose: () => void }) {
 
   async function move(t: Task, choice: "tomorrow" | "leave") {
     if (choice === "tomorrow") await api.reschedule(t.id, tomorrow);
-    setMoved({ ...moved, [t.id]: choice === "tomorrow" ? "Moved to tomorrow" : "Left as is" });
+    setMoved({
+      ...moved,
+      [t.id]: choice === "tomorrow" ? "Moved to tomorrow" : "Left as is",
+    });
   }
 
   function toggle(id: string) {
-    setPicks(picks.includes(id) ? picks.filter((p) => p !== id) : picks.length < 3 ? [...picks, id] : picks);
+    setPicks(
+      picks.includes(id)
+        ? picks.filter((p) => p !== id)
+        : picks.length < 3
+          ? [...picks, id]
+          : picks,
+    );
   }
 
   async function finish() {
@@ -144,11 +198,17 @@ export function EveningShutdown({ onClose }: { onClose: () => void }) {
 
   return (
     <Modal onClose={onClose}>
-      <p className="text-sm text-slate-500">Evening shutdown · step {step + 1} of 3</p>
+      <p className="text-sm text-slate-500">
+        Evening shutdown · step {step + 1} of 3
+      </p>
 
       {step === 0 && (
         <div className="space-y-3">
-          <h2 className="text-2xl font-semibold">{done_today.length > 0 ? `You finished ${done_today.length} today` : "Rest counts too"}</h2>
+          <h2 className="text-2xl font-semibold">
+            {done_today.length > 0
+              ? `You finished ${done_today.length} today`
+              : "Rest counts too"}
+          </h2>
           {done_today.slice(0, 7).map((t) => (
             <p key={t.id} className="text-sm text-slate-300">
               ✓ {t.title}
@@ -163,9 +223,14 @@ export function EveningShutdown({ onClose }: { onClose: () => void }) {
       {step === 1 && (
         <div className="space-y-3">
           <h2 className="text-2xl font-semibold">What didn't get done</h2>
-          {left_over.length === 0 && <p className="text-sm text-slate-400">Nothing left over. Nice.</p>}
+          {left_over.length === 0 && (
+            <p className="text-sm text-slate-400">Nothing left over. Nice.</p>
+          )}
           {left_over.slice(0, 7).map((t) => (
-            <div key={t.id} className="flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm">
+            <div
+              key={t.id}
+              className="flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm"
+            >
               <span className="min-w-0 flex-1 truncate">{t.title}</span>
               {moved[t.id] ? (
                 <span className="text-xs text-slate-500">{moved[t.id]}</span>
@@ -188,8 +253,15 @@ export function EveningShutdown({ onClose }: { onClose: () => void }) {
           <h2 className="text-2xl font-semibold">Pick tomorrow's top 3</h2>
           <div className="space-y-1">
             {candidates.slice(0, 12).map((t) => (
-              <label key={t.id} className="flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm">
-                <input type="checkbox" checked={picks.includes(t.id)} onChange={() => toggle(t.id)} />
+              <label
+                key={t.id}
+                className="flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm"
+              >
+                <input
+                  type="checkbox"
+                  checked={picks.includes(t.id)}
+                  onChange={() => toggle(t.id)}
+                />
                 <span className="truncate">{t.title}</span>
               </label>
             ))}

@@ -3,6 +3,9 @@ import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./core/App";
 import "./index.css";
+import { applyTheme } from "./core/theme";
+
+applyTheme();
 
 const queryClient = new QueryClient({
   // Local data: no need to refetch on window focus or retry on failure.

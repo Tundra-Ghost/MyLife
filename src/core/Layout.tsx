@@ -5,6 +5,8 @@ import { getVersion } from "@tauri-apps/api/app";
 import { api } from "./api";
 import { AgendaPanel } from "./AgendaPanel";
 import { QuickCapture } from "./QuickCapture";
+import { SearchBox } from "./SearchBox";
+import { FocusMode } from "./FocusMode";
 import { TodayView } from "./TodayView";
 import { useUi, type Screen } from "./store";
 import { TasksView } from "../modules/tasks/TasksView";
@@ -73,7 +75,7 @@ export function Layout() {
   const nav = [...NAV, { group: "Life", items: lifeNav }];
   const FLAT = nav.flatMap((g) => g.items);
 
-  // Keyboard: Alt+1 to Alt+4 switch screens, Ctrl+N opens quick capture.
+  // Keyboard: Alt+1 to Alt+9 switch screens, Ctrl+N opens quick capture, Ctrl+K searches.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.altKey) {
@@ -82,6 +84,10 @@ export function Layout() {
           e.preventDefault();
           setScreen(FLAT[n - 1].id);
         }
+      }
+      if (e.ctrlKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        useUi.getState().setSearchOpen(true);
       }
       if (e.ctrlKey && e.key.toLowerCase() === "n") {
         e.preventDefault();
@@ -132,6 +138,13 @@ export function Layout() {
         </div>
         <div className="space-y-1 pt-2">
           <button
+            onClick={() => useUi.getState().setSearchOpen(true)}
+            className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-300 hover:bg-slate-900"
+            title="Ctrl+K"
+          >
+            Search
+          </button>
+          <button
             onClick={() => setCaptureOpen(true)}
             className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-300 hover:bg-slate-900"
             title="Ctrl+Shift+Space from anywhere"
@@ -176,6 +189,8 @@ export function Layout() {
       {/* The calendar already shows the day, so the agenda panel steps aside there. */}
       {agendaOpen && screen !== "calendar" && <AgendaPanel />}
       <QuickCapture />
+      <SearchBox />
+      <FocusMode />
     </div>
   );
 }
