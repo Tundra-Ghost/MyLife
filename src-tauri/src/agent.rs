@@ -61,6 +61,10 @@ pub fn sync_all(app: &AppHandle) {
     if let Ok(n) = crate::integrations::plaid::sync(&state) {
         changed |= n > 0;
     }
+    // Weather fetches itself at most every 3 hours.
+    if let Ok(n) = crate::integrations::weather::sync(&state, false) {
+        changed |= n > 0;
+    }
     if changed {
         let _ = app.emit(CHANGED_EVENT, ());
     }
@@ -104,7 +108,12 @@ pub fn tick(app: &AppHandle) {
         }
         let result = runner::run(conn, now).and_then(|_| reminders::deliver(conn, now));
         match result {
-            Ok(n) => n,
+            Ok(n) => {
+                // Phone push copies, built now, sent after the lock is released.
+                let pushes = crate::integrations::ntfy::prepare(conn, &n).unwrap_or_default();
+                let server = crate::integrations::ntfy::server(conn).unwrap_or_default();
+                (n, pushes, server)
+            }
             Err(e) => {
                 // Never log reminder text here (spec: no personal details in logs).
                 eprintln!("Agent tick failed: {}", e.to_string().chars().take(80).collect::<String>());
@@ -112,6 +121,14 @@ pub fn tick(app: &AppHandle) {
             }
         }
     };
+    let (notices, pushes, server) = notices;
+    if !pushes.is_empty() {
+        let a = app.clone();
+        std::thread::spawn(move || {
+            let r = crate::integrations::ntfy::send(&server, &pushes);
+            let _ = crate::integrations::with_conn(&a.state::<AppState>(), |c| crate::integrations::ntfy::record(c, &r));
+        });
+    }
     for n in &notices {
         let mut b = app.notification().builder().title("MyLife").body(&n.title);
         if n.level >= 3 {

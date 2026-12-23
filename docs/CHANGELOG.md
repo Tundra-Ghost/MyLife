@@ -1,5 +1,17 @@
 # Changelog
 
+## Phase 4: Helpers
+
+- Search everything with Ctrl+K or the Search button. Opens the item it finds. Passwords are never searched.
+- Weather from the National Weather Service on Today and in the daily brief. First hard freeze makes a Winterize task. Heavy snow and heat alerts.
+- Phone alerts with the free ntfy app. Health and account reminders stay vague on the phone.
+- New rule kinds: weather (freeze, snow, heat) and "nothing happened for N days" (like no workouts in 7 days).
+- Weekly review: wins, slipped tasks, old tasks, money in and out, the week ahead.
+- Old task check: tasks untouched for 30 days ask "Keep or archive?" in the weekly review.
+- Focus mode: a full-screen timer with breaks, brown noise, and a check-in after a long stretch. Time counts toward the task.
+- Optional local AI (Ollama): "Break it down" on tasks, rules from plain English, and a short weekly note.
+- Light theme in Settings.
+
 ## Phase 3: Passwords and pets
 
 - Passwords: a separate vault file with its own master password and a printable recovery key. Each login is encrypted on its own.

@@ -1,7 +1,8 @@
 //! Trigger checks and the action runner. The agent calls `run` every 60 seconds.
 //!
-//! Supported in Phase 1: `time` triggers (one-off `at` or repeating `rrule`)
-//! and `offset` triggers on task due dates. Actions: `notify` and
+//! Supported: `time` triggers (one-off `at` or repeating `rrule`), `offset`
+//! triggers on task due dates, `weather` (from the cached forecast), and
+//! `pattern` (nothing happened for N days). Actions: `notify` and
 //! `create_task`. Other trigger and action types are saved but not run yet.
 
 use chrono::{DateTime, NaiveDate, Timelike, Utc};
@@ -25,6 +26,8 @@ pub fn run(conn: &Connection, now: DateTime<Utc>) -> Result<(), DbError> {
             Trigger::Offset { date_field, days_before, .. } if date_field.as_deref() == Some(TASK_DUE_ON) => {
                 sync_task_offsets(conn, &rule, *days_before, now)?
             }
+            Trigger::Weather { condition, threshold } => run_weather(conn, &rule, condition, *threshold, now)?,
+            Trigger::Pattern { item_type, absent_days } => run_pattern(conn, &rule, item_type, *absent_days, now)?,
             _ => {}
         }
     }
@@ -54,6 +57,51 @@ fn run_time(conn: &Connection, rule: &SavedRule, now: DateTime<Utc>) -> Result<(
     };
     if let Some(fire) = fire {
         run_actions(conn, rule, None, &rule.rule.name, fire)?;
+        store::mark_fired(conn, &rule.id, &ids::to_iso(now))?;
+    }
+    Ok(())
+}
+
+/// Weather rules read the cached NWS forecast. Each rule fires once per
+/// matching day. Conditions: `freeze` (low at or under threshold, default
+/// 28°F), `snow_in` (snow at or over threshold inches, default 6), and
+/// `heat` (high at or over threshold, default 80°F).
+fn run_weather(conn: &Connection, rule: &SavedRule, condition: &str, threshold: Option<f64>, now: DateTime<Utc>) -> Result<(), DbError> {
+    use crate::integrations::weather;
+    for p in weather::cached(conn)? {
+        let hit = match condition {
+            "freeze" => (p.temp_f as f64) <= threshold.unwrap_or(weather::HARD_FREEZE_F as f64),
+            "snow_in" => weather::snow_inches(&p.detail).is_some_and(|n| n as f64 >= threshold.unwrap_or(weather::HEAVY_SNOW_IN as f64)),
+            "heat" => p.day && (p.temp_f as f64) >= threshold.unwrap_or(weather::HEAT_F as f64),
+            _ => false,
+        };
+        let day = p.start.get(..10).unwrap_or_default();
+        if hit && crate::modules::life::mark_seen(conn, &format!("rule:{}:{day}", rule.id))? {
+            run_actions(conn, rule, None, &format!("{}: {} ({}°F, {})", rule.rule.name, p.name, p.temp_f, p.short), now)?;
+            store::mark_fired(conn, &rule.id, &ids::to_iso(now))?;
+        }
+    }
+    Ok(())
+}
+
+/// Pattern rules fire when something stops happening, like no workouts in
+/// 7 days. `item_type` is what earns XP: task, chore, workout, habit, upkeep.
+/// Fires once per gap; doing the thing starts a new gap.
+fn run_pattern(conn: &Connection, rule: &SavedRule, item_type: &str, absent_days: i64, now: DateTime<Utc>) -> Result<(), DbError> {
+    use rusqlite::OptionalExtension;
+    if absent_days < 1 {
+        return Ok(());
+    }
+    let last: Option<String> = conn
+        .query_row("SELECT max(at) FROM xp_log WHERE source = ?1 OR source LIKE ?1 || ':%'", [item_type], |r| r.get(0))
+        .optional()?
+        .flatten();
+    // Count from the last time it happened, or from when the rule was made.
+    let from = last.as_deref().or(Some(rule.created_at.as_str())).and_then(parse).unwrap_or(now);
+    if now - from >= chrono::Duration::days(absent_days)
+        && crate::modules::life::mark_seen(conn, &format!("rule:{}:{}", rule.id, ids::to_iso(from)))?
+    {
+        run_actions(conn, rule, None, &rule.rule.name, now)?;
         store::mark_fired(conn, &rule.id, &ids::to_iso(now))?;
     }
     Ok(())
@@ -153,6 +201,39 @@ fn run_actions(conn: &Connection, rule: &SavedRule, item_id: Option<&str>, title
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod extra_tests {
+    use super::*;
+    use crate::rules::{store as rstore, Rule};
+    use chrono::Duration;
+
+    #[test]
+    fn pattern_fires_once_per_gap() {
+        let c = crate::modules::life::test_util::conn();
+        let rule: Rule = serde_json::from_str(r#"{"name":"No workouts in 7 days","trigger":{"type":"pattern","item_type":"workout","absent_days":7},"actions":[{"type":"notify"}]}"#).unwrap();
+        let saved = rstore::create(&c, "gym", &rule).unwrap();
+        let later = parse(&saved.created_at).unwrap() + Duration::days(8);
+        run(&c, later).unwrap();
+        run(&c, later + Duration::hours(1)).unwrap();
+        let n: i64 = c.query_row("SELECT count(*) FROM reminders WHERE rule_id = ?1", [&saved.id], |r| r.get(0)).unwrap();
+        assert_eq!(n, 1);
+    }
+
+    #[test]
+    fn weather_rule_uses_forecast() {
+        use crate::integrations::weather::{apply, Period};
+        let c = crate::modules::life::test_util::conn();
+        let p = Period { name: "Tonight".into(), start: "2026-10-20T18:00:00-08:00".into(), day: false, temp_f: 10, short: "Clear".into(), detail: String::new() };
+        apply(&c, &[p], Utc::now()).unwrap();
+        let rule: Rule = serde_json::from_str(r#"{"name":"Plug in the truck","trigger":{"type":"weather","condition":"freeze","threshold":15},"actions":[{"type":"create_task","title":"Plug in the truck"}]}"#).unwrap();
+        rstore::create(&c, "vehicles", &rule).unwrap();
+        run(&c, Utc::now()).unwrap();
+        run(&c, Utc::now()).unwrap();
+        let n: i64 = c.query_row("SELECT count(*) FROM items WHERE title = 'Plug in the truck'", [], |r| r.get(0)).unwrap();
+        assert_eq!(n, 1);
+    }
 }
 
 #[cfg(test)]

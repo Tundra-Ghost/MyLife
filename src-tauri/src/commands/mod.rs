@@ -3,6 +3,7 @@
 
 pub mod chores;
 pub mod google;
+pub mod extras;
 pub mod gym;
 pub mod life;
 pub mod money;
