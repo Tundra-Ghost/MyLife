@@ -19,6 +19,7 @@ import { useCatalog } from "../modules/life/Fields";
 import { LifeDashboard } from "../modules/life/LifeDashboard";
 import { LibraryView } from "../modules/life/Library";
 import { ModuleView } from "../modules/life/ModuleView";
+import { VaultView } from "../modules/vault/VaultView";
 
 /** Sidebar, in groups. Alt+1 to Alt+9 open the first nine. */
 const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
@@ -31,6 +32,7 @@ const NAV: { group: string; items: { id: Screen; label: string }[] }[] = [
       { id: "chores", label: "Chores" },
       { id: "gym", label: "Gym" },
       { id: "money", label: "Money" },
+      { id: "vault", label: "Passwords" },
       { id: "rules", label: "Reminders" },
       { id: "life", label: "Life overview" },
     ],
@@ -49,17 +51,25 @@ const SCREENS: Record<string, () => JSX.Element | null> = {
   settings: SettingsView,
   life: LifeDashboard,
   library: LibraryView,
+  vault: VaultView,
 };
 
 export function Layout() {
-  const { screen, setScreen, setCaptureOpen, agendaOpen, toggleAgenda } = useUi();
+  const { screen, setScreen, setCaptureOpen, agendaOpen, toggleAgenda } =
+    useUi();
   const qc = useQueryClient();
   // Shown in the sidebar so you can tell which build is installed.
-  const version = useQuery({ queryKey: ["version"], queryFn: getVersion, staleTime: Infinity });
+  const version = useQuery({
+    queryKey: ["version"],
+    queryFn: getVersion,
+    staleTime: Infinity,
+  });
   // Life sections come from the catalog. Ones you turned off are hidden.
   const catalog = useCatalog();
   const off = useQuery({ queryKey: ["life-off"], queryFn: lifeApi.modulesOff });
-  const lifeNav = (catalog?.modules ?? []).filter((m) => !(off.data ?? []).includes(m.id)).map((m) => ({ id: m.id as Screen, label: m.name }));
+  const lifeNav = (catalog?.modules ?? [])
+    .filter((m) => !(off.data ?? []).includes(m.id))
+    .map((m) => ({ id: m.id as Screen, label: m.name }));
   const nav = [...NAV, { group: "Life", items: lifeNav }];
   const FLAT = nav.flatMap((g) => g.items);
 
@@ -95,7 +105,11 @@ export function Layout() {
         <div className="min-h-0 flex-1 space-y-1 overflow-y-auto">
           {nav.map((g) => (
             <div key={g.group} className="space-y-0.5">
-              {g.group && <div className="mt-3 px-3 pb-1 text-xs uppercase tracking-wide text-slate-600">{g.group}</div>}
+              {g.group && (
+                <div className="mt-3 px-3 pb-1 text-xs uppercase tracking-wide text-slate-600">
+                  {g.group}
+                </div>
+              )}
               {g.items.map((n) => {
                 const i = FLAT.findIndex((x) => x.id === n.id);
                 return (
@@ -104,7 +118,9 @@ export function Layout() {
                     onClick={() => setScreen(n.id)}
                     title={i < 9 ? `Alt+${i + 1}` : undefined}
                     className={`block w-full rounded-lg px-3 py-1.5 text-left text-sm ${
-                      screen === n.id ? "bg-slate-800 text-slate-100" : "text-slate-400 hover:bg-slate-900"
+                      screen === n.id
+                        ? "bg-slate-800 text-slate-100"
+                        : "text-slate-400 hover:bg-slate-900"
                     }`}
                   >
                     {n.label}
@@ -128,19 +144,30 @@ export function Layout() {
           >
             Settings
           </button>
-          <button onClick={toggleAgenda} className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-500 hover:bg-slate-900">
+          <button
+            onClick={toggleAgenda}
+            className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-500 hover:bg-slate-900"
+          >
             {agendaOpen ? "Hide agenda" : "Show agenda"}
           </button>
-          <button onClick={lock} className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-500 hover:bg-slate-900">
+          <button
+            onClick={lock}
+            className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-500 hover:bg-slate-900"
+          >
             Lock
           </button>
-          {version.data && <div className="px-3 pt-2 text-xs text-slate-700">v{version.data}</div>}
+          {version.data && (
+            <div className="px-3 pt-2 text-xs text-slate-700">
+              v{version.data}
+            </div>
+          )}
         </div>
       </nav>
 
       <main className="min-w-0 flex-1 overflow-y-auto p-8">
         {(() => {
-          if (catalog?.modules.some((m) => m.id === screen)) return <ModuleView key={screen} moduleId={screen} />;
+          if (catalog?.modules.some((m) => m.id === screen))
+            return <ModuleView key={screen} moduleId={screen} />;
           const View = SCREENS[screen] ?? TodayView;
           return <View />;
         })()}

@@ -10,6 +10,7 @@
 pub mod gcal;
 pub mod google;
 pub mod http;
+pub mod hibp;
 pub mod nhtsa;
 pub mod ntfy;
 pub mod ollama;

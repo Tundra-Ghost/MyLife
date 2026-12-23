@@ -51,6 +51,7 @@ pub fn last_backup_at(conn: &Connection) -> Result<Option<String>, DbError> {
 pub fn backup_now(conn: &Connection, paths: &DbPaths, label: &str) -> Result<PathBuf, DbError> {
     let dir = backup_dir(conn, paths)?;
     let path = copy_backup(conn, &paths.db_file, &dir, label)?;
+    copy_vault(paths, &dir, label)?;
     settings::set(conn, LAST_KEY, &super::ids::now_iso())?;
     prune_daily(&dir)?;
     Ok(path)
@@ -91,10 +92,33 @@ pub fn list(dir: &Path) -> Result<Vec<BackupFile>, DbError> {
     Ok(out)
 }
 
+/// Copies `vault.db` too, if there is one. It stays encrypted with the
+/// vault keys, so a backup never holds a password in plain form.
+fn copy_vault(paths: &DbPaths, dir: &Path, label: &str) -> Result<(), DbError> {
+    let vault = paths.db_file.with_file_name("vault.db");
+    if vault.exists() {
+        let stamp = Utc::now().format("%Y%m%dT%H%M%SZ");
+        std::fs::copy(&vault, dir.join(format!("{VAULT_PREFIX}{stamp}-{label}.db")))?;
+    }
+    Ok(())
+}
+
+const VAULT_PREFIX: &str = "vault-";
+
 fn prune_daily(dir: &Path) -> Result<(), DbError> {
     let daily: Vec<_> = list(dir)?.into_iter().filter(|b| b.name.ends_with("-daily.db")).collect();
     for old in daily.iter().skip(KEEP_DAILY) {
         std::fs::remove_file(dir.join(&old.name))?;
+    }
+    // Vault copies follow the same 30-day rule.
+    let mut vaults: Vec<String> = std::fs::read_dir(dir)?
+        .filter_map(|e| e.ok())
+        .map(|e| e.file_name().to_string_lossy().to_string())
+        .filter(|n| n.starts_with(VAULT_PREFIX) && n.ends_with("-daily.db"))
+        .collect();
+    vaults.sort_by(|a, b| b.cmp(a));
+    for old in vaults.iter().skip(KEEP_DAILY) {
+        std::fs::remove_file(dir.join(old))?;
     }
     Ok(())
 }

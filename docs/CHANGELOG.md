@@ -1,5 +1,17 @@
 # Changelog
 
+## Phase 3: Passwords and pets
+
+- Passwords: a separate vault file with its own master password and a printable recovery key. Each login is encrypted on its own.
+- Import from Chrome, Google, or Firefox CSV. The CSV can be wiped and deleted after.
+- Show and copy logins. Copies clear from the clipboard after 30 seconds. After 2 minutes open, showing asks for the master password again.
+- Locks after 5 minutes idle, when the app locks, and after the PC sleeps.
+- Password check: weak, reused, and leaked (only 5 characters of a hash leave your PC). Makes "Change password" tasks, most important accounts first.
+- Accounts section: site, email used, importance, 2FA, recovery info. Flags for 2FA off, old passwords, and accounts unused for 2+ years.
+- Password generator.
+- Pets: shots, license, checkups, food, meds, vet visits, and pet upkeep jobs (flea and tick, heartworm, nails, litter, reorder food).
+- Meals is now "Groceries and meals".
+
 ## Phase 3: Life sections
 
 - New Life group in the sidebar: Home, Vehicles, Health, People, Documents, Rentals, Receipts, Preparedness, Career, Meals, Digital life, Journal, Goals, Travel. Each one is a list of things with their own fields, and any section can be hidden.
