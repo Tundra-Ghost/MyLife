@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 3: Email
+
+- Email screen for Gmail. Found: bills, receipts, packages, and bookings pulled from your mail, added with one click.
+- Inbox in three piles: Act (makes a task), Waiting on reply (reminds after 3 days), Read later. Plus Archive.
+- Newsletters: senders by volume, unsubscribe with the sender's own link, and archive all from a sender.
+- New rule trigger: when a bill, receipt, shipping, or booking email arrives.
+- Tasks skipped 3 times ask "Too big, wrong time, or not needed?"
+
 ## Phase 4: Helpers
 
 - Search everything with Ctrl+K or the Search button. Opens the item it finds. Passwords are never searched.

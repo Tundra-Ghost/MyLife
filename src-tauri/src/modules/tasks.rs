@@ -63,7 +63,18 @@ pub struct TaskData {
     /// Used once those modules exist (Phase 2).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub suggested_module: Option<String>,
+    /// Times the due date was pushed later after it came due. At 3 the
+    /// app asks "Too big, wrong time, or not needed?" (spec example rule).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub skips: u32,
 }
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// Spec: "Same task skipped 3 times" asks what's wrong.
+pub const SKIPS_TO_ASK: u32 = 3;
 
 #[derive(Debug, Clone, Serialize, PartialEq)]
 pub struct Task {
@@ -212,6 +223,14 @@ pub fn update(conn: &Connection, id: &str, p: &TaskPatch) -> Result<Task, DbErro
         t.actual_minutes = m;
     }
     if let Some(d) = &p.due_on {
+        let today = ids::local_today(chrono::Utc::now()).format("%Y-%m-%d").to_string();
+        match (&t.data.due_on, d) {
+            // Pushed later after it was already due: one more skip.
+            (Some(old), Some(new)) if old.as_str() <= today.as_str() && new > old => t.data.skips += 1,
+            // No date now ("someday"): start fresh.
+            (_, None) => t.data.skips = 0,
+            _ => {}
+        }
         t.data.due_on = d.clone();
         // A new date replaces any exact time from quick capture.
         t.data.due_at = None;
@@ -285,6 +304,12 @@ pub fn add_steps(conn: &Connection, parent_id: &str, titles: &[String]) -> Resul
     let titles: Vec<&str> = titles.iter().map(|s| s.trim()).filter(|s| !s.is_empty()).collect();
     if titles.is_empty() {
         return Err(DbError::Invalid("Add at least one step.".into()));
+    }
+    // Breaking it down answers "too big", so the skip count starts over.
+    if parent.data.skips > 0 {
+        let mut d = parent.data.clone();
+        d.skips = 0;
+        conn.execute("UPDATE items SET data = ?2 WHERE id = ?1", params![parent_id, serde_json::to_string(&d)?])?;
     }
     let mut out = Vec::new();
     for title in titles {
@@ -379,6 +404,31 @@ pub fn reschedule(conn: &Connection, id: &str, to: NaiveDate) -> Result<Task, Db
             ..Default::default()
         },
     )
+}
+
+#[cfg(test)]
+mod skip_tests {
+    use super::*;
+
+    #[test]
+    fn counts_skips_and_resets() {
+        let c = crate::db::test_conn();
+        let today = ids::local_today(chrono::Utc::now());
+        let t = create(&c, &NewTask { title: "Call insurance".into(), data: TaskData { due_on: Some(today.format("%Y-%m-%d").to_string()), ..Default::default() }, ..Default::default() }).unwrap();
+        for i in 1..=3 {
+            let t2 = reschedule(&c, &t.id, today).unwrap();
+            assert_eq!(t2.data.skips, i - 1, "same day is not a skip");
+            let d = get(&c, &t.id).unwrap().data.due_on.unwrap();
+            let next = NaiveDate::parse_from_str(&d, "%Y-%m-%d").unwrap() + chrono::Duration::days(1);
+            let t3 = reschedule(&c, &t.id, next).unwrap();
+            assert_eq!(t3.data.skips, i);
+            // Put it back to today so the next push counts.
+            c.execute("UPDATE items SET data = json_set(data, '$.due_on', ?2) WHERE id = ?1", params![t.id, today.format("%Y-%m-%d").to_string()]).unwrap();
+        }
+        assert_eq!(get(&c, &t.id).unwrap().data.skips, SKIPS_TO_ASK);
+        add_steps(&c, &t.id, &["Find the policy number".into()]).unwrap();
+        assert_eq!(get(&c, &t.id).unwrap().data.skips, 0);
+    }
 }
 
 #[cfg(test)]

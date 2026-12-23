@@ -11,6 +11,8 @@ export interface TaskData {
   notes?: string;
   inbox?: boolean;
   suggested_module?: string;
+  /** Times pushed later after coming due. At 3 the app asks why. */
+  skips?: number;
 }
 
 export interface Task {

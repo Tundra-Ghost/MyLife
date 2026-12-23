@@ -107,6 +107,18 @@ fn run_pattern(conn: &Connection, rule: &SavedRule, item_type: &str, absent_days
     Ok(())
 }
 
+/// Inbox rules: a bill, receipt, shipping, or booking email arrived.
+/// Called by the Gmail sync for each new find.
+pub fn run_inbox(conn: &Connection, kind: &str, subject: &str, now: DateTime<Utc>) -> Result<(), DbError> {
+    for rule in store::list(conn)?.into_iter().filter(|r| r.enabled) {
+        if matches!(&rule.rule.trigger, Trigger::Inbox { kind: k } if k == kind) {
+            run_actions(conn, &rule, None, &format!("{}: {}", rule.rule.name, subject), now)?;
+            store::mark_fired(conn, &rule.id, &ids::to_iso(now))?;
+        }
+    }
+    Ok(())
+}
+
 /// Keeps one reminder per task for an offset rule, following due date changes.
 fn sync_task_offsets(conn: &Connection, rule: &SavedRule, days_before: i64, now: DateTime<Utc>) -> Result<(), DbError> {
     for task in tasks::list(conn, TaskView::Active, now)? {

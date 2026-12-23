@@ -13,3 +13,6 @@ New ideas go here instead of into the build (build rule 3).
 - Windows Hello for vault quick unlock and re-check to reveal (spec asks for it; needs Windows testing).
 - Lock the vault when Windows locks (WTS session notifications).
 - Restore a vault backup from Settings.
+- Outlook (Microsoft Graph) and IMAP for email.
+- "Leave in 15 minutes" alerts with drive time (events need a location first).
+- US holidays on the calendar (Nager.Date).

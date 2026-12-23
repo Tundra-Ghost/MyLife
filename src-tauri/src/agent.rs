@@ -61,6 +61,10 @@ pub fn sync_all(app: &AppHandle) {
     if let Ok(n) = crate::integrations::plaid::sync(&state) {
         changed |= n > 0;
     }
+    // Gmail pickup and reply checks, at most every 30 minutes.
+    if let Ok(n) = crate::integrations::gmail::sync(&state) {
+        changed |= n > 0;
+    }
     // Weather fetches itself at most every 3 hours.
     if let Ok(n) = crate::integrations::weather::sync(&state, false) {
         changed |= n > 0;
